@@ -1,0 +1,9 @@
+wp-content/plugins/*
+!wp-content/plugins/.gitkeep
+wp-content/mu-plugins/*
+!wp-content/mu-plugins/.gitkeep
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
