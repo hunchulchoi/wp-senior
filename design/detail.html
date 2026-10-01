@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리스본 슬로우 라이프 30일 — 상품 상세 디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../wp-content/themes/seniorstay/assets/css/tokens.css">
+<link rel="stylesheet" href="../wp-content/themes/seniorstay/assets/css/base.css">
+<style>
+.gnb { position: sticky; top: 0; z-index: 50; background: rgba(250,250,249,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c-border); }
+.gnb__in { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.gnb__logo { font-size: 22px; font-weight: 800; color: var(--c-primary); text-decoration: none; }
+.gnb__menu { display: flex; gap: 4px; margin-left: auto; }
+.gnb__menu a { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 18px; border-radius: 10px; color: var(--c-text); font-weight: 600; text-decoration: none; }
+.gnb__menu a:hover { background: var(--c-primary-soft); }
+
+/* 상세 히어로 */
+.d-hero { position: relative; color: #fff; background: linear-gradient(180deg, rgba(15,23,42,.35), rgba(15,23,42,.8)), url('https://picsum.photos/seed/lisbon-hero/1600/800') center/cover; }
+.d-hero__in { padding: 120px 0 140px; }
+.d-hero__badges { display: flex; gap: 8px; margin-bottom: 16px; }
+.d-hero h1 { color: #fff; font-size: 2.75rem; max-width: 20em; }
+.d-hero p { font-size: var(--fs-body-lg); color: rgba(255,255,255,.9); margin: 0; }
+.badge--glass { background: rgba(255,255,255,.18); color: #fff; backdrop-filter: blur(4px); }
+
+/* 스펙 요약 바 — 히어로에 겹쳐 띄움 */
+.specbar { margin-top: -90px; position: relative; z-index: 5; }
+.specbar__in { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--c-border); border: 1px solid var(--c-border); border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-card); }
+.specbar__item { background: #fff; padding: 22px 18px; text-align: center; }
+.specbar__item dt { font-size: var(--fs-small); color: var(--c-text-2); margin-bottom: 6px; }
+.specbar__item dd { margin: 0; font-size: var(--fs-body); font-weight: 800; }
+
+/* 상세 탭 내비 */
+.dnav { position: sticky; top: 72px; z-index: 40; background: var(--c-bg); border-bottom: 1px solid var(--c-border); }
+.dnav__in { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; }
+.dnav a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: var(--fs-small); color: var(--c-text-2); text-decoration: none; }
+.dnav a:hover, .dnav a.active { background: var(--c-primary); color: #fff; }
+
+/* 하이라이트 */
+.hl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.hl__item { padding: 28px; display: flex; gap: 18px; align-items: flex-start; }
+.hl__num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--c-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.hl__item h3 { font-size: 20px; margin-bottom: 6px; }
+.hl__item p { color: var(--c-text-2); font-size: var(--fs-small); margin: 0; }
+
+/* 주차별 타임라인 아코디언 */
+.tl { display: grid; gap: 14px; }
+.tl__item { padding: 0; }
+.tl__head { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 0 26px; border: 0; background: none; font: inherit; font-size: var(--fs-body); font-weight: 800; color: var(--c-text); cursor: pointer; text-align: left; }
+.tl__week { flex: none; min-width: 68px; padding: 4px 0; border-radius: 8px; background: var(--c-primary-soft); color: var(--c-primary); text-align: center; font-size: var(--fs-small); }
+.tl__head .arrow { margin-left: auto; transition: transform .2s; }
+.tl__item[data-open="true"] .arrow { transform: rotate(180deg); }
+.tl__body { padding: 0 26px 24px 110px; color: var(--c-text-2); font-size: var(--fs-small); }
+.tl__body ul { margin: 0; padding-left: 1em; display: grid; gap: 8px; }
+
+/* 숙소 */
+.house__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.house__photo { border-radius: var(--radius-card); min-height: 320px; background: #E2E8F0 center/cover; }
+.house__specs { padding: 28px; }
+.house__specs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: var(--fs-small); color: var(--c-text-2); }
+.house__specs li { display: flex; gap: 12px; align-items: flex-start; }
+.house__specs .ico { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary-soft); display: flex; align-items: center; justify-content: center; }
+.house__specs strong { display: block; color: var(--c-text); font-size: var(--fs-body); }
+
+/* 포함/불포함 */
+.inc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.inc__card { padding: 30px; }
+.inc__card--yes { border-top: 6px solid var(--c-include); }
+.inc__card--no { border-top: 6px solid var(--c-exclude); }
+.inc__card h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.inc__card ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; font-size: var(--fs-body); }
+.inc__card--yes li::before { content: "✓"; color: var(--c-include); font-weight: 800; margin-right: 10px; }
+.inc__card--no li::before { content: "✗"; color: var(--c-exclude); font-weight: 800; margin-right: 10px; }
+.inc__card--no li { color: var(--c-text-2); }
+
+/* FAQ */
+.faq details { border: 1px solid var(--c-border); border-radius: var(--radius-btn); background: #fff; }
+.faq details + details { margin-top: 12px; }
+.faq summary { display: flex; align-items: center; min-height: 64px; padding: 0 24px; font-size: var(--fs-body); font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::after { content: "⌄"; margin-left: auto; font-size: 22px; color: var(--c-primary); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq .faq__a { padding: 0 24px 22px; color: var(--c-text-2); margin: 0; }
+
+/* sticky 바 */
+.sticky-cta {
+	position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+	background: #fff; border-top: 1px solid var(--c-border); box-shadow: var(--shadow-bar);
+	padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+	display: flex; align-items: center; gap: 14px;
+}
+.sticky-cta__txt { font-size: var(--fs-small); font-weight: 700; display: none; }
+.sticky-cta .btn { flex: 1; }
+@media (min-width: 768px) {
+	.sticky-cta { left: auto; right: 24px; bottom: 24px; width: 380px; border: 1px solid var(--c-border); border-radius: 18px; padding: 18px; }
+	.sticky-cta__txt { display: block; }
+	.sticky-cta { flex-direction: column; align-items: stretch; text-align: center; }
+	.sticky-cta .btn { flex: none; }
+}
+body { padding-bottom: calc(var(--sticky-bar-h) + 20px); }
+
+@media (max-width: 1023px) {
+	.specbar__in { grid-template-columns: repeat(3, 1fr); }
+	.house__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+	.gnb__menu { display: none; }
+	.d-hero__in { padding: 80px 0 120px; }
+	.d-hero h1 { font-size: 1.9rem; }
+	.specbar__in { grid-template-columns: repeat(2, 1fr); }
+	.hl, .inc { grid-template-columns: 1fr; }
+	.tl__body { padding-left: 26px; }
+}
+</style>
+</head>
+<body>
+
+<header class="gnb">
+	<div class="container gnb__in">
+		<a href="home.html" class="gnb__logo">시니어스테이</a>
+		<nav class="gnb__menu" aria-label="주 메뉴">
+			<a href="home.html">홈</a><a href="#">브랜드 소개</a><a href="#">프로그램</a><a href="#">자주 묻는 질문</a>
+		</nav>
+		<a href="#" class="btn btn--kakao">카카오톡 상담</a>
+	</div>
+</header>
+
+<section class="d-hero">
+	<div class="container d-hero__in">
+		<div class="d-hero__badges">
+			<span class="badge badge--glass">포르투갈</span>
+			<span class="badge badge--glass">산책형 · 체력 부담 낮음</span>
+		</div>
+		<h1>지중해의 낭만,<br>리스본에서의 한 달</h1>
+		<p>트램 골목과 파두 선율, 따뜻한 사람들 속에서 29박 30일을 살아봅니다.</p>
+	</div>
+</section>
+
+<div class="container specbar">
+	<dl class="specbar__in">
+		<div class="specbar__item"><dt>기간</dt><dd>29박 30일</dd></div>
+		<div class="specbar__item"><dt>국가 / 도시</dt><dd>포르투갈 · 리스본</dd></div>
+		<div class="specbar__item"><dt>활동 강도</dt><dd>여유로운 산책형</dd></div>
+		<div class="specbar__item"><dt>숙소</dt><dd>풀옵션 전용 아파트</dd></div>
+		<div class="specbar__item"><dt>정원</dt><dd>8인 소수정예</dd></div>
+	</dl>
+</div>
+
+<nav class="dnav" aria-label="상세 섹션">
+	<div class="container dnav__in">
+		<a href="#s1" class="active">프로그램 개요</a>
+		<a href="#s2">주차별 일정</a>
+		<a href="#s3">숙소 안내</a>
+		<a href="#s4">포함 / 불포함</a>
+		<a href="#s5">자주 묻는 질문</a>
+	</div>
+</nav>
+
+<section class="section" id="s1">
+	<div class="container">
+		<h2>단순 관광이 아닌, '살아보는' 여행</h2>
+		<div class="hl" style="margin-top:32px">
+			<div class="card hl__item"><span class="hl__num">1</span><div><h3>현지인처럼 사는 30일</h3><p>호텔이 아닌 내 집 같은 아파트에서 단골 카페, 단골 마트가 생기는 일상을 경험합니다.</p></div></div>
+			<div class="card hl__item"><span class="hl__num">2</span><div><h3>한국인 매니저 상주</h3><p>리스본 거주 전담 매니저가 오리엔테이션부터 24시간 긴급 대응까지 함께합니다.</p></div></div>
+			<div class="card hl__item"><span class="hl__num">3</span><div><h3>부담 없는 생활 회화</h3><p>시험용 영어가 아닌, 카페 주문·마트 장보기가 되는 실용 포르투갈어·영어 회화.</p></div></div>
+			<div class="card hl__item"><span class="hl__num">4</span><div><h3>동년배 소규모 그룹</h3><p>8인 정원의 또래 그룹. 웰컴 디너부터 페어웰 파티까지 함께 추억을 쌓습니다.</p></div></div>
+		</div>
+	</div>
+</section>
+
+<section class="section" id="s2" style="background:var(--c-surface)">
+	<div class="container">
+		<h2>주차별 슬로우 타임라인</h2>
+		<div class="tl" style="margin-top:32px">
+			<div class="card tl__item" data-open="true">
+				<button class="tl__head"><span class="tl__week">1주차</span>설레는 첫 만남과 현지 적응<span class="arrow">⌄</span></button>
+				<div class="tl__body"><ul><li>공항 픽업 → 아파트 체크인 & 웰컴 디너</li><li>동네 오리엔테이션: 마트·약국·버스 정류장 안내</li><li>알파마 골목 도보 산책과 파두 공연 감상</li></ul></div>
+			</div>
+			<div class="card tl__item" data-open="false">
+				<button class="tl__head"><span class="tl__week">2주차</span>로컬 마켓과 생활 회화<span class="arrow">⌄</span></button>
+				<div class="tl__body"><ul><li>주 3회 생활 회화 클래스 (오전 90분)</li><li>리베이라 시장 투어 & 쿠킹 클래스</li><li>트램 28번 종주 프라이빗 투어</li></ul></div>
+			</div>
+			<div class="card tl__item" data-open="false">
+				<button class="tl__head"><span class="tl__week">3주차</span>근교 소도시 힐링 데이트립<span class="arrow">⌄</span></button>
+				<div class="tl__body"><ul><li>신트라 페나궁전 & 카스카이스 해변</li><li>아줄레주 타일 공방 체험</li><li>자유 일정 2일 — 나만의 리스본 찾기</li></ul></div>
+			</div>
+			<div class="card tl__item" data-open="false">
+				<button class="tl__head"><span class="tl__week">4주차</span>나의 일상과 페어웰<span class="arrow">⌄</span></button>
+				<div class="tl__body"><ul><li>자유 일상 — 단골집, 산책로, 독서</li><li>포토 북 만들기 & 페어웰 디너</li><li>공항 샌딩</li></ul></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section" id="s3">
+	<div class="container">
+		<h2>실제로 머무는 숙소</h2>
+		<div class="house__grid" style="margin-top:32px">
+			<div class="house__photo" style="background-image:url('https://picsum.photos/seed/lisbon-apt/900/640')" role="img" aria-label="아파트 내부 사진"></div>
+			<div class="card house__specs">
+				<ul>
+					<li><span class="ico">🛗</span><div><strong>엘리베이터 완비</strong>무거운 캐리어도, 무릎도 편안하게</div></li>
+					<li><span class="ico">🛏️</span><div><strong>1인 1실 원칙</strong>혼자 오셔도 프라이빗한 침실 보장</div></li>
+					<li><span class="ico">🍳</span><div><strong>풀옵션 주방·세탁</strong>취사 도구, 세탁기, 초고속 와이파이</div></li>
+					<li><span class="ico">📍</span><div><strong>도보 5분 생활권</strong>마트·약국·지하철역 모두 걸어서 5분</div></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section" id="s4" style="background:var(--c-surface)">
+	<div class="container">
+		<h2>포함 / 불포함 — 숨김없이 공개합니다</h2>
+		<div class="inc" style="margin-top:32px">
+			<div class="card inc__card inc__card--yes">
+				<h3>✓ 포함 내역</h3>
+				<ul>
+					<li>29박 전용 아파트 숙박비</li>
+					<li>한국인 전담 매니저 현지 케어</li>
+					<li>웰컴 · 페어웰 디너 2회</li>
+					<li>현지 문화 체험 클래스 전체</li>
+					<li>해외 여행자 보험 가입</li>
+					<li>공항 픽업·샌딩 서비스</li>
+				</ul>
+			</div>
+			<div class="card inc__card inc__card--no">
+				<h3>✗ 불포함 내역</h3>
+				<ul>
+					<li>왕복 항공권 (발권 지원 가능)</li>
+					<li>개인 자유 일정 식비·쇼핑비</li>
+					<li>개인 기호품 및 선택 액티비티</li>
+				</ul>
+				<p style="margin-top:18px;font-size:var(--fs-small);color:var(--c-text-2)">* 현지에서 추가로 요구되는 강제 옵션·팁은 일절 없습니다.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section" id="s5">
+	<div class="container faq">
+		<h2>자주 묻는 질문</h2>
+		<div style="margin-top:32px">
+			<details open><summary>혼자 신청해도 괜찮을까요?</summary><p class="faq__a">네, 참가자의 절반 이상이 혼자 오십니다. 1인 1실이 원칙이고, 웰컴 디너부터 또래 그룹과 자연스럽게 친해집니다.</p></details>
+			<details><summary>영어를 전혀 못해도 참여할 수 있나요?</summary><p class="faq__a">물론입니다. 한국인 전담 매니저가 상주하며, 회화 수업도 왕초보 기준으로 진행됩니다.</p></details>
+			<details><summary>예약과 결제는 어떻게 진행되나요?</summary><p class="faq__a">사이트에서는 결제하지 않습니다. 카카오톡 상담으로 일정과 상세 비용을 안내받은 뒤 확정합니다.</p></details>
+			<details><summary>건강상 문제가 생기면 어떻게 하나요?</summary><p class="faq__a">현지 연계 병원 안내와 매니저 동행을 지원하며, 모든 참가자에게 여행자 보험을 가입해 드립니다.</p></details>
+		</div>
+	</div>
+</section>
+
+<!-- Sticky 상담 CTA -->
+<aside class="sticky-cta" aria-label="상담 문의">
+	<p class="sticky-cta__txt">리스본 30일 프로그램이 마음에 드셨나요?</p>
+	<a href="#" class="btn btn--kakao">💬 카카오톡 1:1 간편 상담하기</a>
+</aside>
+
+</body>
+</html>

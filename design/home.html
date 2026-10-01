@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시니어스테이 — 메인 랜딩 디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../wp-content/themes/seniorstay/assets/css/tokens.css">
+<link rel="stylesheet" href="../wp-content/themes/seniorstay/assets/css/base.css">
+<style>
+/* ── GNB ── */
+.gnb { position: sticky; top: 0; z-index: 50; background: rgba(250,250,249,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c-border); }
+.gnb__in { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.gnb__logo { font-size: 22px; font-weight: 800; color: var(--c-primary); text-decoration: none; letter-spacing: -0.03em; }
+.gnb__menu { display: flex; gap: 4px; margin-left: auto; }
+.gnb__menu a { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 18px; border-radius: 10px; color: var(--c-text); font-weight: 600; text-decoration: none; }
+.gnb__menu a:hover { background: var(--c-primary-soft); }
+.gnb__cta { flex: none; }
+
+/* ── Hero ── */
+.hero { position: relative; min-height: 560px; display: flex; align-items: center; color: #fff; background: linear-gradient(180deg, rgba(15,23,42,.55), rgba(15,23,42,.75)), url('https://picsum.photos/seed/lisbon-senior/1600/900') center/cover; }
+.hero__in { padding-block: 96px; }
+.hero__eyebrow { display: inline-block; padding: 8px 18px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; font-size: var(--fs-small); font-weight: 600; }
+.hero h1 { color: #fff; font-size: 3rem; line-height: 1.3; margin-bottom: 18px; }
+.hero__sub { font-size: var(--fs-body-lg); color: rgba(255,255,255,.92); margin-bottom: 36px; max-width: 34em; }
+.hero .btn { font-size: var(--fs-body-lg); min-height: 62px; }
+
+/* ── 4대 안심 케어 ── */
+.care__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.care__card { padding: 32px 26px; text-align: center; }
+.care__icon { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: var(--c-primary-soft); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.care__card h3 { font-size: 20px; margin-bottom: 10px; }
+.care__card p { font-size: var(--fs-small); color: var(--c-text-2); margin: 0; }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-head .eyebrow { color: var(--c-accent); font-weight: 700; font-size: var(--fs-small); letter-spacing: .06em; }
+.section-head h2 { margin-bottom: 12px; }
+.section-head p { color: var(--c-text-2); font-size: var(--fs-body-lg); margin: 0; }
+
+/* ── 탭 큐레이션 ── */
+.tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; }
+.tab { min-height: var(--touch-min); padding: 0 26px; border: 2px solid var(--c-border); border-radius: 999px; background: #fff; font: inherit; font-size: var(--fs-body); font-weight: 700; color: var(--c-text-2); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.product { text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+.product:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(15,23,42,.14); }
+.product__thumb { aspect-ratio: 4/3; background: #E2E8F0 center/cover; }
+.product__body { padding: 24px; }
+.product__meta { display: flex; gap: 8px; margin-bottom: 12px; }
+.product__title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.product__specs { list-style: none; margin: 0 0 16px; padding: 0; font-size: var(--fs-small); color: var(--c-text-2); display: grid; gap: 6px; }
+.product__specs li::before { content: "·"; margin-right: 6px; color: var(--c-primary); font-weight: 800; }
+.product__more { font-weight: 700; color: var(--c-primary); font-size: var(--fs-small); }
+
+/* ── 하루 일과 ── */
+.daylife { background: var(--c-primary); color: #fff; }
+.daylife .section-head h2, .daylife .section-head p { color: #fff; }
+.daylife .section-head .eyebrow { color: #FCD34D; }
+.daylife__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.daylife__slot { padding: 30px 26px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-card); }
+.daylife__time { display: inline-block; padding: 4px 14px; margin-bottom: 14px; border-radius: 999px; background: var(--c-kakao); color: var(--c-kakao-text); font-size: var(--fs-small); font-weight: 800; }
+.daylife__slot h3 { color: #fff; font-size: 20px; }
+.daylife__slot p { color: rgba(255,255,255,.85); font-size: var(--fs-small); margin: 0; }
+
+/* ── 대표자 인사말 ── */
+.ceo { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: center; }
+.ceo__photo { aspect-ratio: 3/4; border-radius: var(--radius-card); background: #E2E8F0 url('https://picsum.photos/seed/ceo-kr/680/900') center/cover; }
+.ceo blockquote { font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; margin: 0 0 20px; }
+.ceo p { color: var(--c-text-2); }
+.ceo__sign { margin-top: 20px; font-weight: 700; color: var(--c-primary); }
+
+/* ── CTA 배너 ── */
+.cta-banner { text-align: center; background: linear-gradient(135deg, #FFF7DB, #FEF3C7); }
+.cta-banner .btn { font-size: var(--fs-body-lg); min-height: 64px; padding-inline: 40px; }
+.cta-banner p { color: var(--c-text-2); margin-bottom: 28px; }
+
+/* ── 푸터 ── */
+.footer { background: var(--c-text); color: #CBD5E1; padding: 56px 0 90px; font-size: var(--fs-small); }
+.footer__grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.footer strong { color: #fff; display: block; margin-bottom: 10px; font-size: var(--fs-body); }
+.footer a { color: #CBD5E1; text-decoration: none; }
+.footer nav { display: grid; gap: 10px; }
+
+/* ── Sticky 카카오 바 (모바일) ── */
+.sticky-bar { display: none; }
+
+@media (max-width: 1023px) {
+	.care__grid, .products { grid-template-columns: repeat(2, 1fr); }
+	.daylife__grid { grid-template-columns: 1fr; }
+	.ceo { grid-template-columns: 1fr; }
+	.ceo__photo { max-width: 320px; }
+}
+@media (max-width: 767px) {
+	.gnb__menu { display: none; }
+	.hero { min-height: 480px; }
+	.hero h1 { font-size: 2rem; }
+	.care__grid, .products { grid-template-columns: 1fr; }
+	.sticky-bar {
+		display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+		min-height: var(--sticky-bar-h); padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+		background: var(--c-kakao); align-items: center; justify-content: center; gap: 10px;
+		box-shadow: var(--shadow-bar); text-decoration: none; color: var(--c-kakao-text);
+		font-size: var(--fs-body); font-weight: 800;
+	}
+	body { padding-bottom: var(--sticky-bar-h); }
+}
+</style>
+</head>
+<body>
+
+<!-- [GNB] -->
+<header class="gnb">
+	<div class="container gnb__in">
+		<a href="#" class="gnb__logo">시니어스테이</a>
+		<nav class="gnb__menu" aria-label="주 메뉴">
+			<a href="#" aria-current="page">홈</a>
+			<a href="#">브랜드 소개</a>
+			<a href="#">프로그램</a>
+			<a href="#">자주 묻는 질문</a>
+		</nav>
+		<a href="#" class="btn btn--kakao gnb__cta">카카오톡 상담</a>
+	</div>
+</header>
+
+<!-- [1. Hero] -->
+<section class="hero">
+	<div class="container hero__in">
+		<span class="hero__eyebrow">5060 액티브 시니어 전용 · 2주~4주 롱스테이</span>
+		<h1>인생 2막,<br>나를 채우는 유럽에서의 한 달</h1>
+		<p class="hero__sub">젊은이들과 경쟁하는 어학연수가 아닙니다. 또래 친구들과 여유롭게 도시를 산책하고, 와인과 미술을 즐기는 '살아보는 여행'을 만나보세요.</p>
+		<a href="#programs" class="btn btn--kakao">2개국 추천 프로그램 둘러보기</a>
+	</div>
+</section>
+
+<!-- [2. 4대 안심 케어] -->
+<section class="section">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">OUR PROMISE</span>
+			<h2>처음이라 걱정되시죠?<br>4가지는 저희가 확실히 챙깁니다</h2>
+		</div>
+		<div class="care__grid">
+			<div class="card care__card">
+				<div class="care__icon">🤝</div>
+				<h3>한국인 전담 매니저</h3>
+				<p>현지에 상주하는 한국인 매니저가 24시간 긴급 지원까지 함께합니다.</p>
+			</div>
+			<div class="card care__card">
+				<div class="care__icon">🏠</div>
+				<h3>검증된 안전 숙소</h3>
+				<p>엘리베이터 완비, 주방·와이파이 갖춘 독립 아파트만 엄선했습니다.</p>
+			</div>
+			<div class="card care__card">
+				<div class="care__icon">🌿</div>
+				<h3>무리 없는 슬로우 일정</h3>
+				<p>하루 도보 1~2시간, 충분한 휴식이 있는 여유로운 산책형 일정입니다.</p>
+			</div>
+			<div class="card care__card">
+				<div class="care__icon">☕</div>
+				<h3>동년배 따뜻한 교류</h3>
+				<p>6~10인 소규모 그룹, 웰컴 디너와 문화 모임으로 외롭지 않습니다.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- [3. 프로그램 큐레이션] -->
+<section class="section" id="programs" style="background:var(--c-surface)">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">PROGRAMS</span>
+			<h2>엄선한 2개국 6개 프로그램</h2>
+			<p>전부 다 보여드리지 않습니다. 시니어께 검증된 도시만 골랐습니다.</p>
+		</div>
+		<div class="tabs" role="tablist" aria-label="국가 선택">
+			<button class="tab" role="tab" aria-selected="true">전체보기</button>
+			<button class="tab" role="tab" aria-selected="false">포르투갈</button>
+			<button class="tab" role="tab" aria-selected="false">스페인</button>
+		</div>
+		<div class="products">
+			<a href="#" class="card product">
+				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/lisbon1/800/600')"></div>
+				<div class="product__body">
+					<div class="product__meta"><span class="badge badge--country">포르투갈</span><span class="badge badge--walk">산책형</span></div>
+					<div class="product__title">리스본 슬로우 라이프 30일</div>
+					<ul class="product__specs">
+						<li>29박 30일 · 도심형 아파트</li>
+						<li>기초 포르투갈어 + 로컬 마켓 투어</li>
+					</ul>
+					<span class="product__more">상세 일정 및 상담 →</span>
+				</div>
+			</a>
+			<a href="#" class="card product">
+				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/porto1/800/600')"></div>
+				<div class="product__body">
+					<div class="product__meta"><span class="badge badge--country">포르투갈</span><span class="badge badge--walk">산책형</span></div>
+					<div class="product__title">포르투 와인 &amp; 아트 2주</div>
+					<ul class="product__specs">
+						<li>13박 14일 · 강변 아파트</li>
+						<li>와이너리 테이스팅 + 도자기 클래스</li>
+					</ul>
+					<span class="product__more">상세 일정 및 상담 →</span>
+				</div>
+			</a>
+			<a href="#" class="card product">
+				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/algarve/800/600')"></div>
+				<div class="product__body">
+					<div class="product__meta"><span class="badge badge--country">포르투갈</span><span class="badge badge--trek">탐방형</span></div>
+					<div class="product__title">알가르베 바닷가 힐링 3주</div>
+					<ul class="product__specs">
+						<li>20박 21일 · 오션뷰 레지던스</li>
+						<li>해안 절벽 트레일 + 골프 입문</li>
+					</ul>
+					<span class="product__more">상세 일정 및 상담 →</span>
+				</div>
+			</a>
+			<a href="#" class="card product">
+				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/sevilla/800/600')"></div>
+				<div class="product__body">
+					<div class="product__meta"><span class="badge badge--country">스페인</span><span class="badge badge--walk">산책형</span></div>
+					<div class="product__title">세비야 플라멩코 &amp; 미식 2주</div>
+					<ul class="product__specs">
+						<li>13박 14일 · 구시가지 아파트</li>
+						<li>플라멩코 체험 + 타파스 쿠킹</li>
+					</ul>
+					<span class="product__more">상세 일정 및 상담 →</span>
+				</div>
+			</a>
+			<a href="#" class="card product">
+				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/barca/800/600')"></div>
+				<div class="product__body">
+					<div class="product__meta"><span class="badge badge--country">스페인</span><span class="badge badge--trek">탐방형</span></div>
+					<div class="product__title">바르셀로나 가우디 예술 3주</div>
+					<ul class="product__specs">
+						<li>20박 21일 · 에이샴플라 아파트</li>
+						<li>가우디 투어 + 미술관 도슨트</li>
+					</ul>
+					<span class="product__more">상세 일정 및 상담 →</span>
+				</div>
+			</a>
+			<a href="#" class="card product">
+				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/mallorca/800/600')"></div>
+				<div class="product__body">
+					<div class="product__meta"><span class="badge badge--country">스페인</span><span class="badge badge--walk">산책형</span></div>
+					<div class="product__title">마요르카 지중해 한 달 살기</div>
+					<ul class="product__specs">
+						<li>27박 28일 · 해변 빌리지</li>
+						<li>요트 데이크루즈 + 섬 마을 투어</li>
+					</ul>
+					<span class="product__more">상세 일정 및 상담 →</span>
+				</div>
+			</a>
+		</div>
+	</div>
+</section>
+
+<!-- [4. 하루 일과] -->
+<section class="section daylife">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">A DAY IN THE LIFE</span>
+			<h2>리스본에서의 하루, 이렇게 흐릅니다</h2>
+			<p>빡빡한 관광 일정이 아닌, 현지인처럼 살아가는 리듬입니다.</p>
+		</div>
+		<div class="daylife__grid">
+			<div class="daylife__slot">
+				<span class="daylife__time">오전 10시</span>
+				<h3>따뜻한 생활 회화 클래스</h3>
+				<p>로컬 카페에서 카페 주문, 장보기 표현을 배우는 부담 없는 90분 수업.</p>
+			</div>
+			<div class="daylife__slot">
+				<span class="daylife__time">오후 2시</span>
+				<h3>미술관 도보 산책</h3>
+				<p>지중해 햇살 아래 또래 친구들과 굴벤키안 미술관을 천천히 둘러봅니다.</p>
+			</div>
+			<div class="daylife__slot">
+				<span class="daylife__time">저녁 6시</span>
+				<h3>와인 &amp; 디너 소모임</h3>
+				<p>현지 식재료로 함께 요리하고 나누는 소규모 저녁 식사 모임.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- [5. 대표자 인사말] -->
+<section class="section">
+	<div class="container ceo">
+		<div class="ceo__photo" role="img" aria-label="대표자 사진"></div>
+		<div>
+			<span class="eyebrow" style="color:var(--c-accent);font-weight:700;font-size:var(--fs-small)">FROM THE FOUNDER</span>
+			<blockquote>"부모님을 모시는 마음으로,<br>가장 안전하고 편안한 여정을 만듭니다."</blockquote>
+			<p>은퇴 후 첫 해외 장기 체류를 준비하던 제 어머니의 모습에서 시작했습니다. 겁내지 마세요. 언어가 걱정이라면 한국인 매니저가, 체력이 걱정이라면 여유로운 일정이, 외로움이 걱정이라면 또래 친구들이 함께합니다.</p>
+			<p class="ceo__sign">시니어스테이 대표 · 김○○</p>
+		</div>
+	</div>
+</section>
+
+<!-- [6. 하단 CTA] -->
+<section class="section cta-banner">
+	<div class="container">
+		<h2>궁금한 점이 있으신가요?</h2>
+		<p>전화나 복잡한 회원가입 없이, 카카오톡으로 편하게 물어보세요.<br>전문 매니저가 1:1로 친절하게 답변해 드립니다. (평일 09:00~18:00)</p>
+		<a href="#" class="btn btn--kakao">카카오톡 1:1 상담 바로가기</a>
+	</div>
+</section>
+
+<!-- [푸터] -->
+<footer class="footer">
+	<div class="container footer__grid">
+		<div>
+			<strong>시니어스테이</strong>
+			<p>5060 액티브 시니어를 위한<br>유럽 롱스테이 · 문화 체험 프로그램</p>
+		</div>
+		<nav aria-label="푸터 메뉴">
+			<strong>바로가기</strong>
+			<a href="#">브랜드 소개</a>
+			<a href="#">프로그램</a>
+			<a href="#">자주 묻는 질문</a>
+		</nav>
+		<div>
+			<strong>사업자 정보</strong>
+			<p>대표 김○○ · 사업자등록번호 000-00-00000<br>경기도 고양시 덕양구 ○○로 00<br>contact@seniorstay.kr</p>
+		</div>
+	</div>
+</footer>
+
+<!-- [모바일 Sticky 카카오 바] -->
+<a href="#" class="sticky-bar">💬 카카오톡으로 편하게 문의하기</a>
+
+</body>
+</html>

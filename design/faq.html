@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자주 묻는 질문 — 디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../wp-content/themes/seniorstay/assets/css/tokens.css">
+<link rel="stylesheet" href="../wp-content/themes/seniorstay/assets/css/base.css">
+<style>
+.gnb { position: sticky; top: 0; z-index: 50; background: rgba(250,250,249,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c-border); }
+.gnb__in { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.gnb__logo { font-size: 22px; font-weight: 800; color: var(--c-primary); text-decoration: none; }
+.gnb__menu { display: flex; gap: 4px; margin-left: auto; }
+.gnb__menu a { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 18px; border-radius: 10px; color: var(--c-text); font-weight: 600; text-decoration: none; }
+
+.page-hero { background: var(--c-primary); color: #fff; padding: 88px 0; text-align: center; }
+.page-hero h1 { color: #fff; }
+.page-hero p { font-size: var(--fs-body-lg); color: rgba(255,255,255,.9); margin: 0; }
+
+.faq-cats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.faq-cats a { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 22px; border-radius: 999px; border: 2px solid var(--c-border); background: #fff; color: var(--c-text-2); font-weight: 700; font-size: var(--fs-small); text-decoration: none; }
+.faq-cats a.active { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+
+.faq-cat { margin-bottom: 44px; }
+.faq-cat h2 { font-size: var(--fs-h3); display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.faq-cat h2::before { content: ""; width: 8px; height: 24px; border-radius: 4px; background: var(--c-primary); }
+
+.faq details { border: 1px solid var(--c-border); border-radius: var(--radius-btn); background: #fff; }
+.faq details + details { margin-top: 12px; }
+.faq summary { display: flex; align-items: center; min-height: 64px; padding: 0 24px; font-size: var(--fs-body); font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::before { content: "Q."; color: var(--c-primary); font-weight: 800; margin-right: 12px; }
+.faq summary::after { content: "⌄"; margin-left: auto; font-size: 22px; color: var(--c-primary); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq .a { padding: 0 24px 22px 60px; color: var(--c-text-2); margin: 0; }
+
+.faq-cta { text-align: center; padding: 48px; background: var(--c-primary-soft); border-radius: var(--radius-card); }
+
+.sticky-bar { display: none; }
+@media (max-width: 767px) {
+	.gnb__menu { display: none; }
+	.faq .a { padding-left: 24px; }
+	.sticky-bar { display: flex; position: fixed; left:0; right:0; bottom:0; z-index:60; min-height: var(--sticky-bar-h); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--c-kakao); align-items: center; justify-content: center; text-decoration: none; color: var(--c-kakao-text); font-size: var(--fs-body); font-weight: 800; box-shadow: var(--shadow-bar); }
+	body { padding-bottom: var(--sticky-bar-h); }
+}
+</style>
+</head>
+<body>
+
+<header class="gnb">
+	<div class="container gnb__in">
+		<a href="home.html" class="gnb__logo">시니어스테이</a>
+		<nav class="gnb__menu"><a href="home.html">홈</a><a href="about.html">브랜드 소개</a><a href="#">프로그램</a><a href="faq.html" aria-current="page">자주 묻는 질문</a></nav>
+		<a href="#" class="btn btn--kakao">카카오톡 상담</a>
+	</div>
+</header>
+
+<section class="page-hero">
+	<div class="container">
+		<h1>자주 묻는 질문</h1>
+		<p>비자부터 건강까지, 궁금하신 점을 미리 정리했습니다.</p>
+	</div>
+</section>
+
+<section class="section faq">
+	<div class="container">
+		<nav class="faq-cats" aria-label="질문 카테고리">
+			<a href="#c1" class="active">전체</a><a href="#c1">비자·준비</a><a href="#c2">숙소·생활</a><a href="#c3">건강·안전</a><a href="#c4">비용·환불</a>
+		</nav>
+
+		<div class="faq-cat" id="c1">
+			<h2>비자 · 준비</h2>
+			<details open><summary>비자는 어떻게 준비하나요?</summary><p class="a">90일 이내 체류는 무비자(ETA 사전 전자여행허가)로 가능합니다. 상담 시 프로그램 기간에 맞는 준비 절차를 단계별로 안내해 드립니다.</p></details>
+			<details><summary>혼자 공항에 도착하면 어떻게 하나요?</summary><p class="a">걱정하지 마세요. 도착 게이트에서 한국인 매니저가 피켓을 들고 기다리고, 숙소까지 함께 이동합니다.</p></details>
+			<details><summary>여권·서류는 언제까지 준비하면 되나요?</summary><p class="a">여권 유효기간은 귀국일 기준 6개월 이상이면 됩니다. 출발 2주 전까지 준비물 체크리스트를 보내드립니다.</p></details>
+		</div>
+
+		<div class="faq-cat" id="c2">
+			<h2>숙소 · 생활</h2>
+			<details><summary>혼자 신청하면 방을 같이 쓰나요?</summary><p class="a">아닙니다. 모든 참가자에게 1인 1실을 원칙으로 보장합니다. 거실·주방만 공용입니다.</p></details>
+			<details><summary>식사는 어떻게 해결하나요?</summary><p class="a">아파트 풀옵션 주방에서 직접 요리하실 수 있고, 도보 5분 내 마트와 식당이 있습니다. 웰컴·페어웰 디너와 문화 클래스 식사는 포함됩니다.</p></details>
+			<details><summary>세탁은 가능한가요?</summary><p class="a">네, 아파트에 세탁기와 건조 시설이 구비되어 있습니다.</p></details>
+		</div>
+
+		<div class="faq-cat" id="c3">
+			<h2>건강 · 안전</h2>
+			<details><summary>현지에서 아프면 어떻게 하나요?</summary><p class="a">전담 매니저가 연계 병원에 동행하고 통역을 지원합니다. 모든 참가자는 출발 전 해외 여행자 보험에 가입됩니다.</p></details>
+			<details><summary>체력이 약한데 따라갈 수 있을까요?</summary><p class="a">'산책형' 프로그램은 하루 도보 1시간 내외로 설계됩니다. 지치면 언제든 일정을 빼고 쉬셔도 됩니다.</p></details>
+		</div>
+
+		<div class="faq-cat" id="c4">
+			<h2>비용 · 환불</h2>
+			<details><summary>결제는 어떻게 하나요?</summary><p class="a">사이트에서 결제하지 않습니다. 카카오톡 상담으로 상품 확정 후 계약서와 함께 계좌이체로 진행합니다.</p></details>
+			<details><summary>환불 규정이 궁금합니다.</summary><p class="a">출발 30일 전 100% 환불, 14일 전 70%, 이후 협의입니다. 상담 시 환불 규정 전문을 보내드립니다.</p></details>
+		</div>
+
+		<div class="faq-cta">
+			<h2>더 궁금하신 점이 있으신가요?</h2>
+			<p style="color:var(--c-text-2)">카카오톡으로 물어보시면 매니저가 직접 답변드립니다.</p>
+			<a href="#" class="btn btn--kakao">카카오톡 1:1 상담 바로가기</a>
+		</div>
+	</div>
+</section>
+
+<a href="#" class="sticky-bar">💬 카카오톡으로 편하게 문의하기</a>
+
+</body>
+</html>

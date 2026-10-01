@@ -1,0 +1,136 @@
+/**
+ * SeniorStay Detail v2 — Warm Editorial 상품 상세
+ */
+
+/* 상세 히어로 — 이미지 + 딥 그린 그라데이션 */
+.d-hero { position: relative; color: #fff; background: var(--c-primary-deep); overflow: hidden; }
+.d-hero::before { content: ""; position: absolute; inset: 0; background: var(--d-img, none) center/cover; opacity: .38; }
+.d-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,36,27,.15) 0%, rgba(15,36,27,.86) 92%); }
+.d-hero__in { position: relative; z-index: 1; padding: clamp(150px, 20vh, 210px) 0 170px; }
+.d-hero__badges { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.d-hero .eyebrow { color: #E8C468; }
+.d-hero h1 { color: #fff; max-width: 18em; }
+.d-hero p { font-size: var(--fs-body-lg); color: rgba(255,255,255,.9); margin: 0; max-width: 36em; }
+
+/* 스펙 요약 바 — 더블 베젤 플로팅 */
+.specbar { margin-top: -104px; position: relative; z-index: 5; }
+.specbar__in { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--c-border); border-radius: var(--radius-inner); overflow: hidden; }
+.specbar__item { background: #fff; padding: 24px 18px; text-align: center; }
+.specbar__item dt { font-size: var(--fs-micro); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-text-2); margin-bottom: 8px; font-family: var(--font-display); }
+.specbar__item dd { margin: 0; font-size: var(--fs-body); font-weight: 800; }
+
+/* 섹션 내비 — 언더라인 스타일 */
+.dnav { position: sticky; top: 92px; z-index: 70; background: var(--c-bg); border-bottom: 1px solid var(--c-border); }
+.dnav__in { display: flex; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.dnav__in::-webkit-scrollbar { display: none; }
+.dnav a {
+	flex: none; display: inline-flex; align-items: center;
+	min-height: var(--touch-min); padding: 0 18px;
+	font-weight: 700; font-size: var(--fs-small); color: var(--c-text-2); text-decoration: none;
+	border-bottom: 3px solid transparent; margin-bottom: -1px;
+	transition: color .3s, border-color .3s;
+}
+.dnav a:hover { color: var(--c-primary); }
+.dnav a.active { color: var(--c-primary); border-bottom-color: var(--c-primary); }
+
+/* 하이라이트 — 에디토리얼 번호 */
+.hl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.hl__item { padding: clamp(26px, 3vw, 36px); display: flex; gap: 22px; align-items: flex-start; }
+.hl__num { flex: none; font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; font-style: italic; color: var(--c-primary); line-height: 1; }
+.hl__item h3 { font-size: 21px; margin-bottom: 8px; }
+.hl__item p { color: var(--c-text-2); font-size: var(--fs-small); margin: 0; line-height: 1.7; }
+
+/* 주차별 타임라인 — 에디토리얼 카드 */
+.tl { display: grid; gap: 16px; }
+.tl__item { padding: 0; transition: box-shadow var(--dur) var(--ease-premium); }
+.tl__item[data-open="true"] { box-shadow: inset 0 0 0 1px rgba(28,25,23,.05), var(--shadow-lift); }
+.tl__head { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 68px; padding: 14px 28px; border: 0; background: none; font: inherit; font-size: var(--fs-body); font-weight: 800; color: var(--c-text); cursor: pointer; text-align: left; }
+.tl__week { flex: none; min-width: 74px; padding: 6px 10px; border-radius: 999px; background: var(--c-primary-soft); color: var(--c-primary); text-align: center; font-size: var(--fs-small); font-weight: 800; }
+.tl__head .arrow { margin-left: auto; font-size: 22px; color: var(--c-primary); transition: transform .4s var(--ease-premium); }
+.tl__item[data-open="true"] .arrow { transform: rotate(180deg); }
+.tl__body { display: none; padding: 4px 28px 28px 120px; color: var(--c-text-2); }
+.tl__item[data-open="true"] .tl__body { display: block; }
+.tl__body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.tl__body li { display: flex; gap: 10px; align-items: baseline; }
+.tl__body li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c-accent); transform: translateY(-1px); }
+
+/* 숙소 — 에디토리얼 스플릿 */
+.house__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: stretch; }
+.house__photo { border-radius: var(--radius-card); min-height: 360px; background: linear-gradient(160deg, #E9E2D6, #D8D0BE); overflow: hidden; box-shadow: var(--shadow-soft); }
+.house__photo img { width: 100%; height: 100%; object-fit: cover; }
+.house__specs { padding: 30px; }
+.house__specs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-size: var(--fs-small); color: var(--c-text-2); }
+.house__specs li { display: flex; gap: 14px; align-items: flex-start; }
+.house__specs .ico { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.house__specs strong { display: block; color: var(--c-text); font-size: var(--fs-body); margin-bottom: 2px; }
+
+/* 포함/불포함 — 대비 카드 */
+.inc { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.inc__card { padding: clamp(28px, 3vw, 38px); }
+.inc__card--yes { box-shadow: inset 0 0 0 1px rgba(21,128,61,.18), var(--shadow-soft); }
+.inc__card--no { background: #F7F4EE; }
+.inc__card h3 { display: flex; align-items: center; gap: 10px; font-size: 21px; }
+.inc__card h3 .mark { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.inc__card--yes h3 .mark { background: var(--c-include); color: #fff; }
+.inc__card--no h3 .mark { background: var(--c-exclude); color: #fff; }
+.inc__card h3 .mark svg { width: 18px; height: 18px; }
+.inc__card ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 13px; font-size: var(--fs-body); }
+.inc__card li { display: flex; gap: 10px; align-items: baseline; }
+.inc__card--yes li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c-include); }
+.inc__card--no li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c-exclude); }
+.inc__card--no li { color: var(--c-text-2); }
+.inc__note { margin-top: 20px; font-size: var(--fs-small); color: var(--c-text-2); }
+
+/* FAQ */
+.faq details { background: #fff; border-radius: var(--radius-inner); box-shadow: inset 0 0 0 1px var(--c-border); }
+.faq details + details { margin-top: 12px; }
+.faq details[open] { box-shadow: inset 0 0 0 1px rgba(28,25,23,.05), var(--shadow-soft); }
+.faq summary { display: flex; align-items: center; min-height: 68px; padding: 10px 26px; font-size: var(--fs-body); font-weight: 700; cursor: pointer; list-style: none; gap: 14px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c-primary-soft); color: var(--c-primary); font-family: var(--font-display); font-style: italic; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.faq summary::after { content: "⌄"; margin-left: auto; font-size: 22px; color: var(--c-primary); transition: transform .4s var(--ease-premium); }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq .a { padding: 2px 26px 24px 70px; color: var(--c-text-2); margin: 0; }
+
+/* 가격·CTA 밴드 */
+.price-band { background: var(--c-bg-warm); }
+.price-band__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.price-band__price { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--c-primary); font-variant-numeric: tabular-nums; }
+.price-band__label { font-size: var(--fs-small); color: var(--c-text-2); margin-bottom: 4px; }
+
+/* Sticky 상담 CTA (상세) */
+.sticky-cta {
+	position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 85;
+	background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+	border: 1px solid rgba(28,25,23,.08); border-radius: 22px; box-shadow: var(--shadow-lift);
+	padding: 10px; display: flex; align-items: center; gap: 14px;
+}
+.sticky-cta__txt { font-size: var(--fs-small); font-weight: 700; margin: 0 0 0 14px; flex: 1; min-width: 0; }
+.sticky-cta .btn { flex: none; min-width: 200px; }
+body.single-product { padding-bottom: 96px; }
+body.single-product .sticky-kakao { display: none; }
+@media (min-width: 768px) {
+	.sticky-cta { left: auto; right: 28px; bottom: 28px; width: 400px; flex-direction: column; align-items: stretch; padding: 20px; border-radius: 26px; }
+	.sticky-cta__txt { margin: 0 0 12px; text-align: center; }
+	.sticky-cta .btn { min-width: 0; width: 100%; }
+	body.single-product { padding-bottom: 0; }
+}
+
+.admin-bar .dnav { top: 124px; }
+
+@media (max-width: 1023px) {
+	.specbar__in { grid-template-columns: repeat(3, 1fr); }
+	.house__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+	.d-hero__in { padding: 120px 0 130px; }
+	.specbar { margin-top: -80px; }
+	.specbar__in { grid-template-columns: repeat(2, 1fr); }
+	.specbar__item:last-child { grid-column: span 2; }
+	.hl, .inc { grid-template-columns: 1fr; }
+	.tl__body { padding-left: 28px; }
+	.faq .a { padding-left: 26px; }
+	.dnav { top: 84px; }
+	.sticky-cta__txt { display: none; }
+	.sticky-cta .btn { flex: 1; min-width: 0; }
+}
