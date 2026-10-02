@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+backups
+docs
+design
+tests
+*.log
+.DS_Store

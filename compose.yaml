@@ -1,0 +1,105 @@
+# wp-senior — Portainer 스택 배포용 compose (devfor.link 공용 인프라)
+#
+# 배포: Portainer > Stacks > Git repo(이 리포) + compose 파일 경로 `compose.yaml`
+#       + Environment variables (아래 변수 참조, docs/07-deploy.md)
+# CD:   git tag push → Forgejo repo webhook → Portainer stack webhook → 리빌드/재배포
+#
+# 공용 컨테이너: mariadb(mariadb_default), traefik(traefik_default), sablier
+# 로컬 개발은 docker-compose.yml 사용 (이 파일은 프로덕션 전용).
+#
+# 필수 변수 (미설정 시 스택 배포 즉시 실패):
+#   WORDPRESS_DB_PASSWORD  — 공용 mariadb의 wp_senior 계정 비밀번호
+
+x-wordpress-config-extra: &wordpress-config-extra |
+  if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && strpos($$_SERVER['HTTP_X_FORWARDED_PROTO'], 'https') !== false) {
+      $$_SERVER['HTTPS'] = 'on';
+  }
+  // WP_URL env가 있으면 상수로 고정 — 내부 요청의 Host가 사이트 URL을 오염시키지 않게 한다.
+  if (getenv('WP_URL')) {
+      define('WP_HOME', getenv('WP_URL'));
+      define('WP_SITEURL', getenv('WP_URL'));
+  }
+  define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'production');
+  define('DISALLOW_FILE_EDIT', true);
+  define('FS_METHOD', 'direct');
+
+services:
+  wordpress:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wp-senior
+    restart: "no"            # sablier가 stop/start 관리 — unless-stopped 금지
+    init: true
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://localhost/ || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+    ports:
+      - "127.0.0.1:${WP_PORT:-18088}:80"
+    networks:
+      - default
+      - traefik
+      - mariadb
+    labels:
+      sablier.enable: "true"
+      sablier.group: wp-senior
+      traefik.enable: "true"
+      traefik.docker.allownonrunning: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik_default}
+      traefik.http.routers.wp-senior.rule: Host(`${TRAEFIK_HOST:-wp-senior.devfor.link}`)
+      traefik.http.routers.wp-senior.entrypoints: ${TRAEFIK_ENTRYPOINTS:-web,websecure}
+      traefik.http.routers.wp-senior.tls: "true"
+      traefik.http.routers.wp-senior.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      traefik.http.routers.wp-senior.service: wp-senior
+      traefik.http.routers.wp-senior.middlewares: crowdsec-bouncer@file,global-ratelimit@file,sablier-wp-senior@file
+      traefik.http.services.wp-senior.loadbalancer.server.port: "80"
+    environment: &wordpress-environment
+      WORDPRESS_DB_HOST: "${WORDPRESS_DB_HOST:-mariadb:3306}"
+      WORDPRESS_DB_NAME: "${WORDPRESS_DB_NAME:-wp_senior}"
+      WORDPRESS_DB_USER: "${WORDPRESS_DB_USER:-wp_senior}"
+      WORDPRESS_DB_PASSWORD: "${WORDPRESS_DB_PASSWORD:?WORDPRESS_DB_PASSWORD required}"
+      WORDPRESS_TABLE_PREFIX: "${WORDPRESS_TABLE_PREFIX:-ss_}"
+      WORDPRESS_DEBUG: "${WORDPRESS_DEBUG:-0}"
+      WP_ENVIRONMENT_TYPE: "${WP_ENVIRONMENT_TYPE:-production}"
+      WP_URL: "${WP_URL:-https://wp-senior.devfor.link}"
+      WORDPRESS_CONFIG_EXTRA: *wordpress-config-extra
+    volumes:
+      - wp_core:/var/www/html
+      - wp_uploads:/var/www/html/wp-content/uploads
+
+  # 운영용 WP-CLI (시드/플러그인 점검). 1회성 명령 후 종료 — restart no.
+  # 사용: Portainer console 또는 `docker compose -f compose.yaml run --rm wpcli ...`
+  wpcli:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    restart: "no"
+    init: true
+    depends_on:
+      - wordpress
+    networks:
+      - default
+      - mariadb
+    environment:
+      <<: *wordpress-environment
+    volumes:
+      - wp_core:/var/www/html
+      - wp_uploads:/var/www/html/wp-content/uploads
+      - ./scripts:/opt/scripts:ro
+    entrypoint: ["wp"]
+    command: ["--info"]
+
+volumes:
+  wp_core:
+  wp_uploads:
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik_default}
+  mariadb:
+    external: true
+    name: ${MARIADB_NETWORK:-mariadb_default}
