@@ -32,6 +32,9 @@ services:
     # pull denied로 배포가 실패한다. build만 두면 로컬 빌드로 해결된다.
     restart: "no"            # sablier가 stop/start 관리 — unless-stopped 금지
     init: true
+    depends_on:
+      nori:
+        condition: service_healthy
     stop_grace_period: 30s
     healthcheck:
       test: ["CMD-SHELL", "curl -f -s http://localhost/ || exit 1"]
@@ -68,10 +71,28 @@ services:
       WORDPRESS_DEBUG: "${WORDPRESS_DEBUG:-0}"
       WP_ENVIRONMENT_TYPE: "${WP_ENVIRONMENT_TYPE:-production}"
       WP_URL: "${WP_URL:-https://wp-senior.devfor.link}"
+      SS_NORI_URL: http://wp-senior-nori:8080
       WORDPRESS_CONFIG_EXTRA: *wordpress-config-extra
     volumes:
       - wp_core:/var/www/html
       - wp_uploads:/var/www/html/wp-content/uploads
+
+  # Private analyzer: no host port or public router; Relevanssi keeps the index in MariaDB.
+  nori:
+    build:
+      context: ./docker/nori
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    mem_limit: 256m
+    cpus: 0.5
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    networks:
+      mariadb:
+        aliases: ["wp-senior-nori"]
 
   # 운영용 WP-CLI (시드/플러그인 점검). 1회성 명령 후 종료 — restart no.
   # 사용: Portainer console 또는 `docker compose -f compose.yaml run --rm wpcli ...`

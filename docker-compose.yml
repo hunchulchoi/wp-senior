@@ -16,10 +16,15 @@ services:
       retries: 20
 
   wordpress:
-    image: wordpress:6-php8.3-apache
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: local
     restart: unless-stopped
     depends_on:
       db:
+        condition: service_healthy
+      nori:
         condition: service_healthy
     ports:
       - "8088:80"
@@ -29,6 +34,7 @@ services:
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress_pw
       WORDPRESS_DEBUG: "1"
+      SS_NORI_URL: http://nori:8080
       WORDPRESS_CONFIG_EXTRA: |
         define('WP_ENVIRONMENT_TYPE', 'local');
         define('DISALLOW_FILE_EDIT', true);
@@ -39,6 +45,18 @@ services:
       - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
       - wp_uploads:/var/www/html/wp-content/uploads
       - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+
+  nori:
+    build:
+      context: ./docker/nori
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
 
   wpcli:
     image: wordpress:cli-php8.3
@@ -56,6 +74,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress_pw
+      SS_NORI_URL: http://nori:8080
     entrypoint: ["wp"]
     command: ["--info"]
 
