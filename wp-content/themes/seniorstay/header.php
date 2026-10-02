@@ -2,7 +2,8 @@
 /**
  * Site header — 플로팅 글래스 GNB + 모바일 드로어
  */
-wp_enqueue_style( 'seniorstay-search', SENIORSTAY_URI . '/assets/css/search.css', array( 'seniorstay-front' ), SENIORSTAY_VERSION );
+wp_enqueue_style( 'seniorstay-home', SENIORSTAY_URI . '/assets/css/home.css', array( 'seniorstay-front' ), SENIORSTAY_VERSION );
+wp_enqueue_style( 'seniorstay-search', SENIORSTAY_URI . '/assets/css/search.css', array( 'seniorstay-front', 'seniorstay-home' ), SENIORSTAY_VERSION );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -43,9 +44,9 @@ wp_enqueue_style( 'seniorstay-search', SENIORSTAY_URI . '/assets/css/search.css'
 		) );
 		?>
 
-		<a class="gnb__search" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-label="검색">
+		<button class="gnb__search" type="button" data-search-open aria-label="검색" aria-haspopup="dialog" aria-controls="search-layer" aria-expanded="false">
 			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-		</a>
+		</button>
 
 		<a class="btn btn--kakao gnb__cta" href="<?php echo esc_url( ss_kakao_url() ); ?>" data-kakao>
 			카카오톡 상담<span class="btn__icon"><?php echo ss_icon( 'kakao' ); ?></span>
@@ -70,10 +71,29 @@ wp_enqueue_style( 'seniorstay-search', SENIORSTAY_URI . '/assets/css/search.css'
 			'depth'          => 1,
 		) );
 		?>
-		<a class="drawer__search" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>">검색</a>
+		<button class="drawer__search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-layer" aria-expanded="false">검색</button>
 		<a class="btn btn--kakao" href="<?php echo esc_url( ss_kakao_url() ); ?>" data-kakao>카카오톡으로 편하게 문의하기<span class="btn__icon"><?php echo ss_icon( 'kakao' ); ?></span></a>
 		<?php if ( ss_opt( 'phone' ) ) : ?>
 			<p class="drawer__tel">전화 상담: <?php echo esc_html( ss_opt( 'phone' ) ); ?></p>
 		<?php endif; ?>
 	</div>
 </div>
+
+<dialog id="search-layer" class="search-layer" aria-labelledby="search-layer-title">
+	<div class="search-layer__top">
+		<h2 id="search-layer-title">검색</h2>
+		<button type="button" class="search-layer__close" data-search-close aria-label="검색 닫기">×</button>
+	</div>
+	<p class="search-layer__intro">프로그램과 궁금한 내용을 찾아보세요.</p>
+	<form role="search" method="get" class="search-layer__form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<label for="search-layer-input" class="search-form__label">검색어</label>
+		<div class="search-form__controls">
+			<input id="search-layer-input" class="search-form__input" type="search" name="s" maxlength="100" placeholder="프로그램, 소개, 자주 묻는 질문 검색">
+			<button class="btn btn--primary search-form__submit" type="submit">검색</button>
+		</div>
+	</form>
+	<p class="search-layer__status" role="status" aria-live="polite" aria-atomic="true"></p>
+	<div class="search-layer__results" aria-busy="false">
+		<p class="search-page__notice">검색어를 입력해 주세요. 자주 묻는 질문의 답변도 검색할 수 있습니다.</p>
+	</div>
+</dialog>

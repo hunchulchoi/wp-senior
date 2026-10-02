@@ -101,8 +101,13 @@ function scenario( $term, $items, $total = 0 ) {
 
 foreach ( array( false, true ) as $logo ) {
 	$custom_logo = $logo; $header = render( 'header.php' ); $dom = xpath( $header );
-	check( $dom->query( '//header//a[@aria-label="검색" and @href="https://example.test/subsite/?s="]/*[local-name()="svg"]' )->length === 1, 'Header search has Korean name, inline SVG and subsite search URL' );
-	check( $dom->query( '//div[@id="drawer"]//a[@href="https://example.test/subsite/?s="]' )->length === 1, 'Drawer has search entry' );
+	check( $dom->query( '//header//button[@aria-label="검색" and @data-search-open and @aria-controls="search-layer" and @aria-expanded="false"]/*[local-name()="svg"]' )->length === 1, 'Header opens the search layer instead of navigating' );
+	check( $dom->query( '//div[@id="drawer"]//button[@data-search-open and @aria-controls="search-layer"]' )->length === 1, 'Drawer opens the same search layer' );
+	check( $dom->query( '//dialog[@id="search-layer" and @aria-labelledby="search-layer-title"]' )->length === 1, 'Named native dialog is present and initially closed' );
+	check( $dom->query( '//dialog[@open]' )->length === 0, 'Search layer does not cover the initial page' );
+	check( $dom->query( '//dialog//label[@for="search-layer-input"]' )->length === 1 && $dom->query( '//dialog//input[@id="search-layer-input" and @name="s"]' )->length === 1, 'Layer has its own labeled input' );
+	check( $dom->query( '//dialog//button[@data-search-close and @aria-label="검색 닫기"]' )->length === 1, 'Layer has a named close button' );
+	check( $dom->query( '//dialog//p[@role="status" and @aria-live="polite"]' )->length === 1 && $dom->query( '//dialog//div[@aria-busy="false"]' )->length === 1, 'Layer provides loading/error announcements and result region' );
 	check( $dom->query( '//button[@class="gnb__burger" and @aria-controls="drawer" and @aria-expanded="false"]' )->length === 1, 'Existing drawer trigger retained' );
 	check( isset( $GLOBALS['head_styles']['seniorstay-search'] ), 'Header search CSS is enqueued before wp_head on all pages' );
 }
@@ -120,6 +125,7 @@ check( ! str_contains( $form, 'autofocus' ) && ! str_contains( $form, '<script>'
 $empty = scenario( '', array() ); $dom = xpath( $empty );
 check( $dom->query( '//main[@id="main"]//h1' )->length === 1 && $dom->evaluate( 'string(//main//h1)' ) === '검색', 'Search page main and single Korean H1' );
 check( str_contains( $empty, '검색어를 입력' ), 'Empty query gets guidance' );
+check( $dom->query( '//main//div[@data-search-response]' )->length === 1, 'Search response exposes one reusable results fragment' );
 check( ! str_contains( $empty, '검색 결과가 없습니다' ), 'Empty query is distinct from zero results' );
 check( isset( $enqueued['seniorstay-search'] ) && str_ends_with( $enqueued['seniorstay-search'][0], '/assets/css/search.css' ), 'Search stylesheet enqueued' );
 check( $pagination_calls === 0, 'Empty query does not paginate' );
@@ -137,6 +143,9 @@ $items = array(
 );
 $result = scenario( '소개', $items, 1234 ); $dom = xpath( $result );
 check( $parts === array( array( 'template-parts/product-card', 1 ) ), 'Actual shared product card renders exactly once for product' );
+check( $dom->query( '//div[@data-search-response]//div[contains(@class,"search-page__results")]/*' )->length === 3, 'Layer fragment includes all product and page results' );
+check( $dom->query( '//div[@data-search-response]//nav[contains(@class,"pagination")]' )->length === 1, 'Layer fragment includes pagination' );
+check( $dom->query( '//div[@data-search-response]//form' )->length === 0, 'Fragment excludes page search form to avoid duplicate IDs' );
 check( $index === 3, 'Main query consumed once, including page results' );
 check( str_contains( $result, '1,234' ), 'Total count uses found_posts, not current page length' );
 check( str_contains( $result, '소개 발췌' ) && str_contains( $result, 'FAQ 발췌' ), 'Pages show excerpts' );

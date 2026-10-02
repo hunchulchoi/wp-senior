@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENIORSTAY_VERSION', '0.1.7' );
+define( 'SENIORSTAY_VERSION', '0.1.8' );
 define( 'SENIORSTAY_DIR', get_template_directory() );
 define( 'SENIORSTAY_URI', get_template_directory_uri() );
 
@@ -114,6 +114,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'seniorstay-front', SENIORSTAY_URI . '/assets/css/front.css', array( 'seniorstay-base' ), SENIORSTAY_VERSION );
 
 	wp_enqueue_script( 'seniorstay-main', SENIORSTAY_URI . '/assets/js/main.js', array(), SENIORSTAY_VERSION, true );
+	wp_enqueue_script( 'seniorstay-search-layer', SENIORSTAY_URI . '/assets/js/search-layer.js', array( 'seniorstay-main' ), SENIORSTAY_VERSION, true );
 
 } );
 

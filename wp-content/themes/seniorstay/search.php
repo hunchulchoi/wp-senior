@@ -16,6 +16,7 @@ global $wp_query;
 				<?php get_search_form(); ?>
 			</div>
 
+			<div data-search-response>
 			<?php if ( '' === $search_term ) : ?>
 				<p class="search-page__notice">검색어를 입력해 주세요. 프로그램 이름이나 궁금한 내용을 검색할 수 있습니다.</p>
 			<?php else : ?>
@@ -53,6 +54,7 @@ global $wp_query;
 					<p class="search-page__notice">검색 결과가 없습니다. 다른 검색어로 다시 검색해 주세요.</p>
 				<?php endif; ?>
 			<?php endif; ?>
+			</div>
 		</div>
 	</section>
 </main>
