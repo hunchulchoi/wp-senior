@@ -28,7 +28,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: wp-senior
+    # image: 선언 금지 — 선언하면 Portainer의 compose pull이 레지스트리를 조회해
+    # pull denied로 배포가 실패한다. build만 두면 로컬 빌드로 해결된다.
     restart: "no"            # sablier가 stop/start 관리 — unless-stopped 금지
     init: true
     stop_grace_period: 30s
