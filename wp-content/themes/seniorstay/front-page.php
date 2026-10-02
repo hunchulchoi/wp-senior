@@ -9,10 +9,10 @@ wp_enqueue_style( 'seniorstay-home', SENIORSTAY_URI . '/assets/css/home.css', ar
 
 $hero_img  = get_the_post_thumbnail_url( get_queried_object_id(), 'full' );
 $hero_is_demo = ! $hero_img || get_post_meta( get_post_thumbnail_id( get_queried_object_id() ), '_ss_demo_image', true );
-$hero_img = $hero_img ?: SENIORSTAY_URI . '/assets/images/demo/hero.jpg';
+$hero_img = $hero_is_demo ? SENIORSTAY_URI . '/assets/images/demo/hero-v2.jpg' : $hero_img;
 $founder_img = get_theme_mod( 'ss_founder_image', '' );
 $founder_is_demo = ! $founder_img;
-$founder_img = $founder_img ?: SENIORSTAY_URI . '/assets/images/demo/founder.jpg';
+$founder_img = $founder_img ?: SENIORSTAY_URI . '/assets/images/demo/founder-v2.jpg';
 $products  = new WP_Query( array( 'post_type' => 'product', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
 $countries = ss_product_country_options( $products->posts );
 $first     = $products->posts[0] ?? null;
@@ -68,7 +68,7 @@ $first     = $products->posts[0] ?? null;
 		</div>
 		<div class="care__grid">
 			<div class="card care__card care__card--wide reveal" style="--i:0">
-				<img class="care__photo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/hero.jpg' ); ?>" alt="유럽 카페에서의 동년배 교류 예시" width="640" height="480" loading="lazy" decoding="async">
+				<img class="care__photo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/hero-v2.jpg' ); ?>" alt="유럽 카페에서의 동년배 교류 예시" width="640" height="480" loading="lazy" decoding="async">
 				<span class="care__icon"><?php echo ss_icon( 'heart' ); ?></span>
 				<div>
 					<span class="care__tag">24H Care</span>

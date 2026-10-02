@@ -36,7 +36,7 @@ check(str_ends_with(ss_product_image(8)['url'], '/seville.jpg'), 'Broken attachm
 check(ss_product_countries(8)[0]->slug === 'spain', 'Term error uses known demo country');
 $GLOBALS['fixture'][9] = array('city'=>'확인 중', 'terms'=>new WP_Error());
 check(ss_product_countries(9) === array(), 'Unknown country never invented');
-check(str_ends_with(ss_product_image(9)['url'], '/hero.jpg'), 'Unknown product gets generic visual');
+check(str_ends_with(ss_product_image(9)['url'], '/hero-v2.jpg'), 'Unknown product gets generic visual');
 $GLOBALS['fixture'][10] = array('title'=>'마요르카 지중해 한 달 살기');
 check(str_ends_with(ss_product_image(10)['url'], '/mallorca.jpg'), 'Exact seeded title fallback');
 $GLOBALS['fixture'][11] = array('city'=>'포르투','thumbnail'=>102);
@@ -49,5 +49,5 @@ $GLOBALS['fixture'][12] = array('city'=>'세비야','title'=>'리스본 슬로�
 check(str_ends_with(ss_product_image(12)['url'], '/seville.jpg'), 'Edited city wins over old seeded title');
 $GLOBALS['fixture'][13] = array('city'=>'부산','title'=>'리스본 슬로우 라이프 30일');
 check(ss_product_countries(13) === array(), 'Unknown edited city never uses old seeded title country');
-check(str_ends_with(ss_product_image(13)['url'], '/hero.jpg'), 'Unknown edited city uses generic photo');
+check(str_ends_with(ss_product_image(13)['url'], '/hero-v2.jpg'), 'Unknown edited city uses generic photo');
 echo "PASS product presentation\n";

@@ -7,6 +7,7 @@ get_header();
 wp_enqueue_style( 'seniorstay-pages', SENIORSTAY_URI . '/assets/css/pages.css', array( 'seniorstay-front' ), SENIORSTAY_VERSION );
 
 while ( have_posts() ) : the_post();
+$about_is_demo = ! has_post_thumbnail() || get_post_meta( get_post_thumbnail_id(), '_ss_demo_image', true );
 ?>
 <main id="main">
 
@@ -22,13 +23,13 @@ while ( have_posts() ) : the_post();
 	<div class="container story">
 		<div class="demo-photo-group reveal">
 		<div class="story__photo">
-			<?php if ( has_post_thumbnail() ) : ?>
+			<?php if ( ! $about_is_demo ) : ?>
 				<?php the_post_thumbnail( 'large', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
 			<?php else : ?>
-				<img src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/hero.jpg' ); ?>" alt="유럽에서 여유롭게 생활하는 가상 장면" loading="lazy" decoding="async">
+				<img src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/hero-v2.jpg' ); ?>" alt="유럽에서 여유롭게 생활하는 가상 장면" loading="lazy" decoding="async">
 			<?php endif; ?>
 		</div>
-			<?php if ( ! has_post_thumbnail() || get_post_meta( get_post_thumbnail_id(), '_ss_demo_image', true ) ) : ?><p class="demo-image-caption">AI 생성 이미지 · 유럽 생활 예시</p><?php endif; ?>
+			<?php if ( $about_is_demo ) : ?><p class="demo-image-caption">AI 생성 이미지 · 유럽 생활 예시</p><?php endif; ?>
 		</div>
 		<div class="reveal" style="--i:1">
 			<span class="eyebrow">Why We Exist</span>

@@ -54,7 +54,7 @@ function ss_product_image( $post_id, $size = 'medium_large' ) {
 	}
 	$demo = ss_product_demo( $post_id );
 	return array(
-		'url' => SENIORSTAY_URI . '/assets/images/demo/' . ( $demo ? $demo['image'] : 'hero' ) . '.jpg',
+		'url' => SENIORSTAY_URI . '/assets/images/demo/' . ( $demo ? $demo['image'] : 'hero-v2' ) . '.jpg',
 		'is_demo' => true,
 		'alt' => $demo ? $demo['city'] . ' 도시 생활 예시' : '유럽에서 여유롭게 생활하는 예시 장면',
 	);

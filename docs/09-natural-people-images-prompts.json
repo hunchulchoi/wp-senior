@@ -1,0 +1,15 @@
+{
+  "mode": "built-in image_gen edit",
+  "assets": [
+    {
+      "file": "hero-v2.jpg",
+      "target": "hero.jpg",
+      "prompt": "Use case: photorealistic-natural. Image 1 is the edit target. Re-photograph this fictional Korean senior couple at the Lisbon cafe as an ordinary candid travel photograph, rather than a staged lifestyle advertising shoot. Keep the two people in their early 60s, the Portuguese street cafe setting, the wide landscape composition and warm welcoming mood. Change their matching linen styling to ordinary travel clothing: woman in a light blue cotton shirt, man in a navy casual shirt. The woman listens with a small unforced smile, the man is mid-conversation. Put both coffee cups down on the table; their hands rest naturally at the table edge or on their laps. Slightly uneven posture, different eye lines, modest authentic expressions. Visible real age: uneven skin tone, freckles, subtle redness, wrinkles, under-eye texture, flyaway hair. Soft everyday daylight with normal contrast and uneven natural shadows, no golden glamour lighting. Handheld tourist photograph at eye level, 35mm environmental framing, f/5.6 with the street still recognizable, mild sensor grain and honest color, no dramatic depth of field, no beauty retouch, no overly perfect teeth, no matching smiles, no porcelain skin. Keep anatomy credible. No text, no logos, no watermark."
+    },
+    {
+      "file": "founder-v2.jpg",
+      "target": "founder.jpg",
+      "prompt": "Use case: photorealistic-natural. Image 1 is the edit target, a fictional woman. Re-photograph her as a natural unretouched documentary portrait for a small travel company's introduction. Keep a Korean middle-aged woman around 55, portrait framing 3:4, friendly approachable mood, Mediterranean cafe context. Remove the conspicuous hand-on-chin pose: relaxed shoulders, hands out of frame, slightly turned body, looking just beside camera with a small closed-mouth smile as if talking to the photographer. Ordinary pale blue cotton blouse without coordinated designer styling. Real subtle asymmetry, faint freckles and skin discoloration, small wrinkles and pores, soft eye bags, unstyled flyaway strands with natural greying. Soft window daylight, neutral realistic white balance, mild sensor noise; background recognizable but gently out of focus, no dramatic bokeh, no sun-drenched sepia grade, no advertising gloss, no AI skin smoothing, no perfect doll eyes or model pose. Preserve a credible mature person and realistic anatomy. No text, branding or watermark."
+    }
+  ]
+}

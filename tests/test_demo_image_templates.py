@@ -9,11 +9,11 @@ class DemoImageTemplateTest(unittest.TestCase):
     def test_home_has_overrideable_founder_photo_and_labeled_fallback(self):
         source = (THEME / 'front-page.php').read_text()
         self.assertIn("get_theme_mod( 'ss_founder_image'", source)
-        self.assertIn('/assets/images/demo/founder.jpg', source)
+        self.assertIn('/assets/images/demo/founder-v2.jpg', source)
         self.assertIn('AI 생성 인물 · 대표자 사진 예시', source)
         self.assertIn('if ( $founder_is_demo )', source)
         self.assertNotIn('<div class="frame"></div>', source)
-        self.assertIn('/assets/images/demo/hero.jpg', source)
+        self.assertIn('/assets/images/demo/hero-v2.jpg', source)
 
     def test_captions_flow_below_frames_and_styles_cache_is_bumped(self):
         home = (THEME / 'front-page.php').read_text()
@@ -46,8 +46,8 @@ class DemoImageTemplateTest(unittest.TestCase):
 
     def test_about_keeps_thumbnail_and_labels_example(self):
         source = (THEME / 'page-about.php').read_text()
-        self.assertIn('if ( has_post_thumbnail() )', source)
-        self.assertIn('/assets/images/demo/hero.jpg', source)
+        self.assertIn('if ( ! $about_is_demo )', source)
+        self.assertIn('/assets/images/demo/hero-v2.jpg', source)
         self.assertIn('AI 생성 이미지 · 유럽 생활 예시', source)
         self.assertNotIn('role="img" aria-label="창업 스토리 사진"', source)
 
