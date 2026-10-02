@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENIORSTAY_VERSION', '0.1.1' );
+define( 'SENIORSTAY_VERSION', '0.1.3' );
 define( 'SENIORSTAY_DIR', get_template_directory() );
 define( 'SENIORSTAY_URI', get_template_directory_uri() );
 
@@ -45,36 +45,48 @@ add_action( 'init', function () {
 } );
 
 /* ── 테마 공통 옵션 (관리자 전역 설정 → option명 ss_<key>) ────────── */
-function ss_opt( $key, $default = '' ) {
-	$value = get_option( 'ss_' . $key, '' );
-	return ( '' === $value || false === $value ) ? $default : $value;
+if ( ! function_exists( 'ss_opt' ) ) {
+	function ss_opt( $key, $default = '' ) {
+		$value = get_option( 'ss_' . $key, '' );
+		return ( '' === $value || false === $value ) ? $default : $value;
+	}
 }
 
-function ss_kakao_url() {
-	return ss_opt( 'kakao_url', '#' );
+if ( ! function_exists( 'ss_kakao_url' ) ) {
+	function ss_kakao_url() {
+		return ss_opt( 'kakao_url', '#' );
+	}
 }
 
 /* ── 상품 메타 (_ss_<key> 보호 meta) ────────── */
-function ss_meta( $key, $post_id = 0 ) {
-	$post_id = $post_id ?: get_the_ID();
-	return get_post_meta( $post_id, '_ss_' . $key, true );
+if ( ! function_exists( 'ss_meta' ) ) {
+	function ss_meta( $key, $post_id = 0 ) {
+		$post_id = $post_id ?: get_the_ID();
+		return get_post_meta( $post_id, '_ss_' . $key, true );
+	}
 }
 
-function ss_list( $key, $post_id = 0 ) {
-	$value = ss_meta( $key, $post_id );
-	return is_array( $value ) ? $value : array();
+if ( ! function_exists( 'ss_list' ) ) {
+	function ss_list( $key, $post_id = 0 ) {
+		$value = ss_meta( $key, $post_id );
+		return is_array( $value ) ? $value : array();
+	}
 }
 
-function ss_activity_label( $activity ) {
-	$labels = array(
-		'walk' => '산책형',
-		'trek' => '탐방형',
-	);
-	return isset( $labels[ $activity ] ) ? $labels[ $activity ] : $activity;
+if ( ! function_exists( 'ss_activity_label' ) ) {
+	function ss_activity_label( $activity ) {
+		$labels = array(
+			'walk' => '산책형',
+			'trek' => '탐방형',
+		);
+		return isset( $labels[ $activity ] ) ? $labels[ $activity ] : $activity;
+	}
 }
 
-function ss_page_faq_items( $post_id ) {
-	return ss_list( 'faq', $post_id );
+if ( ! function_exists( 'ss_page_faq_items' ) ) {
+	function ss_page_faq_items( $post_id ) {
+		return ss_list( 'faq', $post_id );
+	}
 }
 
 add_action( 'wp_enqueue_scripts', function () {
@@ -95,11 +107,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'seniorstay-front', SENIORSTAY_URI . '/assets/css/front.css', array( 'seniorstay-base' ), SENIORSTAY_VERSION );
 
 	wp_enqueue_script( 'seniorstay-main', SENIORSTAY_URI . '/assets/js/main.js', array(), SENIORSTAY_VERSION, true );
-	wp_add_inline_script(
-		'seniorstay-main',
-		'window.SS_KAKAO_NOTICE = ' . wp_json_encode( ss_opt( 'kakao_notice', '카카오톡 앱으로 연결되어 전문 상담원과 1:1로 편안하게 대화하실 수 있습니다. (상담 가능 시간: ' . ss_opt( 'kakao_hours', '평일 09:00~18:00' ) . ')' ) ) . ';',
-		'before'
-	);
+
 } );
 
 /* 메뉴 미지정 시 기본 링크 출력 */

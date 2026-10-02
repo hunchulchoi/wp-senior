@@ -113,23 +113,16 @@
 	body { padding-bottom: calc(var(--sticky-bar-h) + 24px); }
 }
 
-/* ── 카카오 안내 모달 ── */
-.kakao-modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
-.kakao-modal.open { display: flex; }
-.kakao-modal__dim { position: absolute; inset: 0; background: rgba(15,36,27,.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.kakao-modal__card {
-	position: relative; width: min(92vw, 460px); padding: 44px 32px 32px;
-	background: var(--c-bg); border-radius: 28px; text-align: center;
-	box-shadow: var(--shadow-lift), inset 0 1px 0 rgba(255,255,255,.8);
+/* ── 데모 상담 안내 ── */
+.demo-toast {
+	position: fixed; z-index: 1000; left: 50%; transform: translateX(-50%);
+	bottom: calc(var(--sticky-bar-h, 64px) + env(safe-area-inset-bottom) + 24px);
+	width: max-content; max-width: calc(100vw - 40px); padding: 18px 24px;
+	border-radius: 16px; background: #1B4332; color: #FFFFFF;
+	font-size: 1.125rem; line-height: 1.7; text-align: center;
+	box-shadow: var(--shadow-card); pointer-events: none;
 }
-.kakao-modal__icon {
-	width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
-	background: var(--c-kakao); display: flex; align-items: center; justify-content: center;
-}
-.kakao-modal__icon svg { width: 30px; height: 30px; color: var(--c-kakao-text); }
-.kakao-modal__txt { font-size: var(--fs-body); color: var(--c-text); margin-bottom: 28px; white-space: pre-line; }
-.kakao-modal__btns { display: grid; gap: 12px; }
-.kakao-modal__btns .btn { width: 100%; }
+.demo-toast[hidden] { display: none; }
 
 /* ── 반응형 GNB ── */
 @media (max-width: 860px) {

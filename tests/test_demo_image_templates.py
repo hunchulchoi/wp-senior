@@ -25,7 +25,7 @@ class DemoImageTemplateTest(unittest.TestCase):
         css = (THEME / 'assets/css/front.css').read_text()
         rule = css.split('.demo-image-caption {')[1].split('}')[0]
         self.assertNotIn('position: absolute', rule)
-        self.assertIn("'0.1.1'", (THEME / 'functions.php').read_text())
+        self.assertIn("'0.1.3'", (THEME / 'functions.php').read_text())
 
     def test_imported_demo_attachments_keep_visible_labels(self):
         for filename in ('front-page.php', 'page-about.php', 'single-product.php', 'template-parts/product-card.php'):
