@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENIORSTAY_VERSION', '0.1.5' );
+define( 'SENIORSTAY_VERSION', '0.1.6' );
 define( 'SENIORSTAY_DIR', get_template_directory() );
 define( 'SENIORSTAY_URI', get_template_directory_uri() );
 
