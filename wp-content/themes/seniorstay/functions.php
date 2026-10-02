@@ -23,6 +23,60 @@ add_action( 'after_setup_theme', function () {
 	) );
 } );
 
+/* ── 상품 CPT + 국가 taxonomy ────────── */
+add_action( 'init', function () {
+	register_post_type( 'product', array(
+		'label'         => '프로그램',
+		'public'        => true,
+		'has_archive'   => true,
+		'rewrite'       => array( 'slug' => 'programs' ),
+		'menu_icon'     => 'dashicons-palmtree',
+		'menu_position' => 20,
+		'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'custom-fields' ),
+		'show_in_rest'  => true,
+	) );
+	register_taxonomy( 'country', 'product', array(
+		'label'        => '국가',
+		'public'       => true,
+		'hierarchical' => true,
+		'show_in_rest' => true,
+		'rewrite'      => array( 'slug' => 'country' ),
+	) );
+} );
+
+/* ── 테마 공통 옵션 (관리자 전역 설정 → option명 ss_<key>) ────────── */
+function ss_opt( $key, $default = '' ) {
+	$value = get_option( 'ss_' . $key, '' );
+	return ( '' === $value || false === $value ) ? $default : $value;
+}
+
+function ss_kakao_url() {
+	return ss_opt( 'kakao_url', '#' );
+}
+
+/* ── 상품 메타 (_ss_<key> 보호 meta) ────────── */
+function ss_meta( $key, $post_id = 0 ) {
+	$post_id = $post_id ?: get_the_ID();
+	return get_post_meta( $post_id, '_ss_' . $key, true );
+}
+
+function ss_list( $key, $post_id = 0 ) {
+	$value = ss_meta( $key, $post_id );
+	return is_array( $value ) ? $value : array();
+}
+
+function ss_activity_label( $activity ) {
+	$labels = array(
+		'walk' => '산책형',
+		'trek' => '탐방형',
+	);
+	return isset( $labels[ $activity ] ) ? $labels[ $activity ] : $activity;
+}
+
+function ss_page_faq_items( $post_id ) {
+	return ss_list( 'faq', $post_id );
+}
+
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style(
 		'pretendard',
