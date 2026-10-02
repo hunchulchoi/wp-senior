@@ -97,6 +97,38 @@ git tag vX.Y.Z && git push origin vX.Y.Z      # 태그 → 자동 리빌드/재�
 - `plugins`는 gitignore — 운영 중 wp-admin에서 설치하는 플러그인은 볼륨에 유지되고,
   리포에 베이크된 플러그인은 서브디렉터리 단위로만 동기화된다.
 
+## 최초 초기화 (신규 배포 시 1회)
+
+DB가 비어있으면 `/` 가 `wp-admin/install.php`로 리다이렉트된다. 브라우저 마법사 대신
+wp-cli로 설치한 기록:
+
+```bash
+docker run --rm --network mariadb_default --user 33:33 \
+  -v wp-senior_wp_core:/var/www/html \
+  -v wp-senior_wp_uploads:/var/www/html/wp-content/uploads \
+  -v "$PWD/scripts:/opt/scripts:ro" \
+  -e WORDPRESS_DB_HOST=mariadb:3306 -e WORDPRESS_DB_NAME=wp_senior \
+  -e WORDPRESS_DB_USER=wp_senior -e WORDPRESS_DB_PASSWORD=<pw> \
+  -e WORDPRESS_TABLE_PREFIX=ss_ \
+  wordpress:cli-php8.3 bash -c "
+    wp core install --url=https://wp-senior.devfor.link --title='SeniorStay 시니어 여행' \
+      --admin_user=ss_manager --admin_password=<pw> --admin_email=<email> --skip-email
+    wp theme activate seniorstay
+    wp option update permalink_structure '/%postname%/'
+    wp post create --post_type=page --post_status=publish --post_name=about --post_title='브랜드 소개'
+    wp post create --post_type=page --post_status=publish --post_name=faq --post_title='자주 묻는 질문'
+    wp eval-file /opt/scripts/seed-products.php
+  "
+# uploads 볼륨 소유권 (named volume은 root 소유로 생성됨)
+docker exec wp-senior-wordpress-1 chown -R www-data:www-data /var/www/html/wp-content/uploads
+```
+
+- ★ wp-cli 컨테이너에 **`WORDPRESS_TABLE_PREFIX` 등 env를 빠뜨리면 안 된다** —
+  wp-config.php가 `getenv_docker()`로 읽으므로 빠뜨리면 `wp_` 프리픽스로 잘못 설치된다.
+  (실제로 겪은 사고: `wp_` 테이블에 설치 → 컨테이너는 `ss_` 조회 → 설치 화면 무한 리다이렉트)
+- 테마의 `ss_*` 옵션(카카오 링크, 사업자 정보)은 `wp option update ss_kakao_url ...` 또는
+  관리자 화면에서 설정. `ss_opt()` 헬퍼가 `ss_<key>` 옵션을 읽는다.
+
 ## 운영 명령 (Portainer 호스트에서)
 
 ```bash
