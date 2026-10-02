@@ -7,7 +7,13 @@
 <footer class="footer">
 	<div class="container footer__brand">
 		<div>
-			<a class="footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
+			<div class="footer__logo">
+				<?php if ( has_custom_logo() ) : ?>
+					<?php the_custom_logo(); ?>
+				<?php else : ?>
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' 홈' ); ?>"><img class="brand-logo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/brand/logo-light.svg' ); ?>" width="248" height="56" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"></a>
+				<?php endif; ?>
+			</div>
 			<p class="footer__tag"><?php echo nl2br( esc_html( ss_opt( 'tagline', '5060 액티브 시니어를 위한 유럽 롱스테이 · 문화 체험 프로그램' ) ) ); ?></p>
 		</div>
 		<nav aria-label="푸터 메뉴">

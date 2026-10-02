@@ -7,6 +7,7 @@ $countries = wp_get_post_terms( get_the_ID(), 'country', array( 'fields' => 'nam
 $slugs     = wp_get_post_terms( get_the_ID(), 'country', array( 'fields' => 'slugs' ) );
 $activity  = ss_meta( 'activity' );
 $days      = ss_meta( 'days' );
+$photo_is_demo = get_post_meta( get_post_thumbnail_id(), '_ss_demo_image', true );
 ?>
 <a href="<?php the_permalink(); ?>" class="card product reveal" style="--i:<?php echo (int) ( $args['i'] ?? 0 ) % 3; ?>" data-country="<?php echo esc_attr( implode( ',', $slugs ) ); ?>">
 	<div class="product__thumb">
@@ -18,6 +19,7 @@ $days      = ss_meta( 'days' );
 		<?php endif; ?>
 	</div>
 	<div class="product__body">
+		<?php if ( $photo_is_demo ) : ?><p class="demo-image-caption">AI 생성 이미지 · 도시 예시</p><?php endif; ?>
 		<div class="product__meta">
 			<?php foreach ( $countries as $c ) : ?>
 				<span class="badge badge--country"><?php echo esc_html( $c ); ?></span>

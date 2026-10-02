@@ -8,6 +8,11 @@ get_header();
 wp_enqueue_style( 'seniorstay-home', SENIORSTAY_URI . '/assets/css/home.css', array( 'seniorstay-front' ), SENIORSTAY_VERSION );
 
 $hero_img  = get_the_post_thumbnail_url( get_queried_object_id(), 'full' );
+$hero_is_demo = ! $hero_img || get_post_meta( get_post_thumbnail_id( get_queried_object_id() ), '_ss_demo_image', true );
+$hero_img = $hero_img ?: SENIORSTAY_URI . '/assets/images/demo/hero.jpg';
+$founder_img = get_theme_mod( 'ss_founder_image', '' );
+$founder_is_demo = ! $founder_img;
+$founder_img = $founder_img ?: SENIORSTAY_URI . '/assets/images/demo/founder.jpg';
 $countries = get_terms( array( 'taxonomy' => 'country', 'hide_empty' => true ) );
 $products  = new WP_Query( array( 'post_type' => 'product', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
 $first     = $products->posts[0] ?? null;
@@ -32,10 +37,11 @@ $first     = $products->posts[0] ?? null;
 				<div><b>87%</b><span>재신청·추천율</span></div>
 			</div>
 		</div>
-		<div class="hero__visual reveal in">
+		<div class="hero__media reveal in">
+		<div class="hero__visual">
 			<div class="hero__photo hero__photo--main">
 				<?php if ( $hero_img ) : ?>
-					<img src="<?php echo esc_url( $hero_img ); ?>" alt="유럽 도시 골목" fetchpriority="high">
+					<img src="<?php echo esc_url( $hero_img ); ?>" alt="유럽 카페에서 여유롭게 대화하는 한국인 시니어" fetchpriority="high">
 				<?php endif; ?>
 			</div>
 			<?php if ( $first && has_post_thumbnail( $first->ID ) ) : ?>
@@ -47,6 +53,8 @@ $first     = $products->posts[0] ?? null;
 				<span class="dot"><?php echo ss_icon( 'shield' ); ?></span>
 				<div>한국인 전담 매니저<small>24시간 현지 케어</small></div>
 			</div>
+		</div>
+			<?php if ( $hero_is_demo ) : ?><p class="demo-image-caption">AI 생성 이미지 · 유럽 생활 예시</p><?php endif; ?>
 		</div>
 	</div>
 </section>
@@ -156,7 +164,10 @@ $first     = $products->posts[0] ?? null;
 <section class="section">
 	<div class="container ceo">
 		<div class="ceo__photo reveal">
-			<div class="frame"></div>
+			<div class="frame">
+				<img src="<?php echo esc_url( $founder_img ); ?>" alt="<?php echo $founder_is_demo ? '브랜드 소개용 가상 인물' : '대표자 인사말 사진'; ?>" loading="lazy" decoding="async">
+			</div>
+			<?php if ( $founder_is_demo ) : ?><p class="demo-image-caption">AI 생성 인물 · 대표자 사진 예시</p><?php endif; ?>
 		</div>
 		<div class="reveal" style="--i:1">
 			<span class="eyebrow">From the Founder</span>

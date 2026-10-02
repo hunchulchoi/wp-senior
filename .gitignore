@@ -8,3 +8,4 @@ wp-content/mu-plugins/*
 .env.*
 !.env.example
 backups/
+__pycache__/

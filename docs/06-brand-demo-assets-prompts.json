@@ -1,0 +1,41 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "file": "hero.jpg",
+      "prompt": "Wide editorial lifestyle photograph for a Korean active senior European long stay website. Two fictional Korean friends age 60, one woman and one man, casually enjoying morning coffee at a small outdoor cafe on a quiet Lisbon street. Ochre plaster, Portuguese blue tiles, soft greenery, natural linen clothing, warm sunlight, candid relaxed everyday moment. Medium wide framing, subjects in center safe crop, realistic skin and hands, understated travel magazine photography, cream and muted forest green accents. Landscape 3:2. No writing, no branding, no watermark."
+    },
+    {
+      "file": "lisbon.jpg",
+      "prompt": "Editorial travel photograph of a peaceful residential street in Lisbon Portugal with a traditional yellow tram in the mid distance, pastel ochre facades and Portuguese blue azulejo tiles, a cafe terrace and a few distant pedestrians. Realistic everyday slow living, warm morning light, natural textures, muted warm colors. Wide landscape 4:3 composition safe for card crop. No text, no logos, no watermark."
+    },
+    {
+      "file": "porto.jpg",
+      "prompt": "Editorial travel photograph in Porto Portugal from a quiet riverside cafe terrace overlooking the Douro river and Ribeira's colorful historic townhouses, ceramic espresso cups and a small glass of wine in the foreground, bridge in the distance, gentle afternoon light. Realistic unhurried local daily life, warm understated travel magazine photography. Landscape 4:3 safe for card crop. No writing, no logos, no watermark."
+    },
+    {
+      "file": "algarve.jpg",
+      "prompt": "A photorealistic editorial travel photograph of a quiet Algarve coastal promenade near Lagos Portugal, turquoise Atlantic water, golden limestone cliffs, comfortable level walking path with small cafe and native plants. Wide landscape 4:3, warm late afternoon natural light, understated muted Mediterranean palette, authentic quiet everyday long stay mood. No text, no logos, no watermark."
+    },
+    {
+      "file": "seville.jpg",
+      "prompt": "A photorealistic editorial travel photograph of a quiet residential cafe courtyard in Seville Spain, terracotta and pale ivory walls, Moorish tiled archway, leafy orange tree, two small cafe tables, traditional ceramic details. Wide landscape 4:3, gentle morning sunlight, intimate slow living, authentic Andalusian textures. No text, logos or watermark."
+    },
+    {
+      "file": "barcelona.jpg",
+      "prompt": "A photorealistic editorial travel photograph of a peaceful tree lined residential street in Barcelona's Eixample district Spain, elegant Catalan modernist apartment balconies, sidewalk cafe and subtle view of Sagrada Familia far in background. Quiet local everyday living, soft golden morning sunlight, warm understated magazine colors. Wide landscape 4:3 safe card crop. No text, logos, watermark."
+    },
+    {
+      "file": "mallorca.jpg",
+      "prompt": "Photorealistic editorial travel photograph of a quiet waterfront neighborhood near Palma Mallorca Spain, stone village houses with green shutters, a small cafe terrace, calm Mediterranean sea and distant sailboat. Warm morning light, relaxed long stay local everyday life, authentic muted warm textures. Wide landscape 4:3, safe central composition for cards. No text, logos, watermark."
+    },
+    {
+      "file": "apartment.jpg",
+      "prompt": "Photorealistic interior magazine photograph of a fictional comfortable European long stay apartment. Warm ivory walls, oak floor, linen sofa, small accessible dining table, open compact kitchen, daylight through tall balcony windows with green shutters and potted plants. Modest welcoming clean interior, warm natural light, realistic functional furnishings, eye level wide composition 4:3. No people, text, branding or watermark. This is a sample invented accommodation, not a real property."
+    },
+    {
+      "file": "founder.jpg",
+      "prompt": "Photorealistic editorial portrait of a fictional Korean woman aged around 52, friendly confident relaxed expression, natural salt and pepper short hair, wearing simple ivory linen blouse with subtle forest green cardigan, seated in a sunlit Mediterranean cafe, blurred cream plaster wall and olive plant in background. Waist up center framing, portrait 3:4, natural realistic mature skin texture, warm trustworthy mood, no retouching glamour. A fictional placeholder for a travel company's founder, not a real person. No text, logo or watermark."
+    }
+  ]
+}

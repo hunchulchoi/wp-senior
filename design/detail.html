@@ -16,7 +16,7 @@
 .gnb__menu a:hover { background: var(--c-primary-soft); }
 
 /* 상세 히어로 */
-.d-hero { position: relative; color: #fff; background: linear-gradient(180deg, rgba(15,23,42,.35), rgba(15,23,42,.8)), url('https://picsum.photos/seed/lisbon-hero/1600/800') center/cover; }
+.d-hero { position: relative; color: #fff; background: linear-gradient(180deg, rgba(15,23,42,.35), rgba(15,23,42,.8)), url('../wp-content/themes/seniorstay/assets/images/demo/lisbon.jpg') center/cover; }
 .d-hero__in { padding: 120px 0 140px; }
 .d-hero__badges { display: flex; gap: 8px; margin-bottom: 16px; }
 .d-hero h1 { color: #fff; font-size: 2.75rem; max-width: 20em; }
@@ -110,13 +110,15 @@ body { padding-bottom: calc(var(--sticky-bar-h) + 20px); }
 	.hl, .inc { grid-template-columns: 1fr; }
 	.tl__body { padding-left: 26px; }
 }
+.gnb__logo img { width: 212px; height: 48px; }
 </style>
+<link rel="icon" type="image/svg+xml" href="../wp-content/themes/seniorstay/assets/images/brand/favicon.svg">
 </head>
 <body>
 
 <header class="gnb">
 	<div class="container gnb__in">
-		<a href="home.html" class="gnb__logo">시니어스테이</a>
+		<a href="home.html" class="gnb__logo"><img src="../wp-content/themes/seniorstay/assets/images/brand/logo.svg" alt="시니어스테이" width="212" height="48"></a>
 		<nav class="gnb__menu" aria-label="주 메뉴">
 			<a href="home.html">홈</a><a href="#">브랜드 소개</a><a href="#">프로그램</a><a href="#">자주 묻는 질문</a>
 		</nav>
@@ -195,7 +197,7 @@ body { padding-bottom: calc(var(--sticky-bar-h) + 20px); }
 	<div class="container">
 		<h2>실제로 머무는 숙소</h2>
 		<div class="house__grid" style="margin-top:32px">
-			<div class="house__photo" style="background-image:url('https://picsum.photos/seed/lisbon-apt/900/640')" role="img" aria-label="아파트 내부 사진"></div>
+			<div class="house__photo" style="background-image:url('../wp-content/themes/seniorstay/assets/images/demo/apartment.jpg')" role="img" aria-label="아파트 내부 사진"></div>
 			<div class="card house__specs">
 				<ul>
 					<li><span class="ico">🛗</span><div><strong>엘리베이터 완비</strong>무거운 캐리어도, 무릎도 편안하게</div></li>
@@ -254,5 +256,6 @@ body { padding-bottom: calc(var(--sticky-bar-h) + 20px); }
 	<a href="#" class="btn btn--kakao">💬 카카오톡 1:1 간편 상담하기</a>
 </aside>
 
+<p style="padding:20px;text-align:center;font-size:16px">시안의 사진은 AI 생성 예시입니다. 인물과 숙소는 가상 이미지입니다.</p>
 </body>
 </html>

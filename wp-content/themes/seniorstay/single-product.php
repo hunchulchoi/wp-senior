@@ -17,6 +17,9 @@ while ( have_posts() ) :
 	$excluded  = ss_list( 'excluded' );
 	$faqs      = ss_list( 'faq' );
 	$hero_img  = get_the_post_thumbnail_url( get_the_ID(), 'full' );
+	$hero_is_demo = get_post_meta( get_post_thumbnail_id(), '_ss_demo_image', true );
+	$housing_image_id = absint( ss_meta( 'housing_image' ) );
+	$housing_image = $housing_image_id ? wp_get_attachment_image( $housing_image_id, 'large', false, array( 'alt' => '프로그램 숙소 사진', 'loading' => 'lazy', 'decoding' => 'async' ) ) : '';
 	?>
 	<main id="main">
 
@@ -30,6 +33,7 @@ while ( have_posts() ) :
 				<span class="badge badge--glass"><?php echo esc_html( ss_activity_label( ss_meta( 'activity' ) ) ); ?> · 체력 부담 <?php echo 'trek' === ss_meta( 'activity' ) ? '보통' : '낮음'; ?></span>
 			</div>
 			<h1><?php the_title(); ?></h1>
+			<?php if ( $hero_is_demo ) : ?><p class="demo-image-caption">AI 생성 이미지 · 도시 생활 예시</p><?php endif; ?>
 			<?php if ( ss_meta( 'subtitle' ) ) : ?><p><?php echo esc_html( ss_meta( 'subtitle' ) ); ?></p><?php endif; ?>
 		</div>
 	</section>
@@ -108,11 +112,18 @@ while ( have_posts() ) :
 		<div class="container">
 			<div class="reveal" style="margin-bottom:44px">
 				<span class="eyebrow">Your Home</span>
-				<h2 style="margin-top:14px">실제로 머무는 숙소</h2>
+				<h2 style="margin-top:14px"><?php echo $housing_image ? '실제로 머무는 숙소' : '머무는 공간'; ?></h2>
 			</div>
 			<div class="house__grid">
-				<div class="house__photo reveal">
-					<?php if ( $hero_img ) : ?><img src="<?php echo esc_url( $hero_img ); ?>" alt="숙소 사진" loading="lazy" decoding="async"><?php endif; ?>
+				<div class="demo-photo-group reveal">
+				<div class="house__photo">
+					<?php if ( $housing_image ) : ?>
+						<?php echo $housing_image; ?>
+					<?php else : ?>
+						<img src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/apartment.jpg' ); ?>" alt="주방과 휴식 공간을 갖춘 가상 아파트" loading="lazy" decoding="async">
+					<?php endif; ?>
+				</div>
+					<?php if ( ! $housing_image ) : ?><p class="demo-image-caption">AI 생성 숙소 예시 · 실제 배정 숙소와 다릅니다</p><?php endif; ?>
 				</div>
 				<div class="card house__specs reveal" style="--i:1">
 					<ul>

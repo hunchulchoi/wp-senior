@@ -29,7 +29,13 @@
 	max-width: 100%;
 }
 .gnb__logo { font-size: 22px; font-weight: 800; color: var(--c-primary); text-decoration: none; letter-spacing: -0.04em; margin-right: 6px; }
-.gnb__logo .custom-logo { max-height: 44px; width: auto; }
+.gnb__logo { flex-shrink: 0; }
+.gnb__logo a, .footer__logo a { display: inline-flex; align-items: center; min-height: 54px; }
+.brand-logo { display: block; width: 212px; height: auto; max-width: 100%; }
+.gnb__logo .custom-logo { max-height: 48px; max-width: 212px; width: auto; }
+.footer__logo .brand-logo { width: 248px; }
+.footer__logo .custom-logo { max-height: 56px; max-width: 248px; width: auto; }
+@media (max-width: 380px) { .gnb__logo .brand-logo, .gnb__logo .custom-logo { max-width: 172px; } }
 .gnb__menu { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .gnb__menu a {
 	display: inline-flex; align-items: center;
@@ -135,3 +141,11 @@
 @media (prefers-reduced-motion: reduce) {
 	.drawer__panel, .gnb__burger span, .sticky-kakao { transition: none; }
 }
+
+/* 생성한 시안 사진의 출처는 사진 가까이 읽기 쉬운 글자로 표시한다. */
+.demo-photo-group { min-width: 0; }
+.demo-image-caption { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: #E8F0EC; color: #1B4332; font-size: 1rem; line-height: 1.5; }
+.hero__media .demo-image-caption { margin-top: 24px; }
+
+.product__body .demo-image-caption { margin: 0 0 16px; padding: 8px 12px; }
+.d-hero__in .demo-image-caption { display: inline-block; max-width: 100%; color: #1B4332; font-size: 1rem; }

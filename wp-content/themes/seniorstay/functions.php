@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENIORSTAY_VERSION', '0.1.0' );
+define( 'SENIORSTAY_VERSION', '0.1.1' );
 define( 'SENIORSTAY_DIR', get_template_directory() );
 define( 'SENIORSTAY_URI', get_template_directory_uri() );
 
@@ -138,3 +138,15 @@ function ss_icon( $name ) {
 	);
 	return $icons[ $name ] ?? '';
 }
+
+/* 관리자 사이트 아이콘을 우선하고, 미설정 시 번들 아이콘을 사용한다. */
+add_action( 'wp_head', function () {
+	if ( has_site_icon() ) {
+		return;
+	}
+	?>
+	<link rel="icon" type="image/svg+xml" href="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/brand/favicon.svg' ); ?>">
+	<link rel="alternate icon" href="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/brand/favicon.ico' ); ?>">
+	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/brand/apple-touch-icon.png' ); ?>">
+	<?php
+} );

@@ -16,13 +16,15 @@
 
 <header class="gnb">
 	<div class="gnb__in">
-		<a class="gnb__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<div class="gnb__logo">
 			<?php if ( has_custom_logo() ) : ?>
 				<?php the_custom_logo(); ?>
 			<?php else : ?>
-				<?php bloginfo( 'name' ); ?>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' 홈' ); ?>">
+					<img class="brand-logo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/brand/logo.svg' ); ?>" width="212" height="48" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				</a>
 			<?php endif; ?>
-		</a>
+		</div>
 
 		<?php
 		wp_nav_menu( array(

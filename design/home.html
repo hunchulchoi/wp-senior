@@ -18,7 +18,7 @@
 .gnb__cta { flex: none; }
 
 /* ── Hero ── */
-.hero { position: relative; min-height: 560px; display: flex; align-items: center; color: #fff; background: linear-gradient(180deg, rgba(15,23,42,.55), rgba(15,23,42,.75)), url('https://picsum.photos/seed/lisbon-senior/1600/900') center/cover; }
+.hero { position: relative; min-height: 560px; display: flex; align-items: center; color: #fff; background: linear-gradient(180deg, rgba(15,23,42,.55), rgba(15,23,42,.75)), url('../wp-content/themes/seniorstay/assets/images/demo/hero.jpg') center/cover; }
 .hero__in { padding-block: 96px; }
 .hero__eyebrow { display: inline-block; padding: 8px 18px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; font-size: var(--fs-small); font-weight: 600; }
 .hero h1 { color: #fff; font-size: 3rem; line-height: 1.3; margin-bottom: 18px; }
@@ -63,7 +63,7 @@
 
 /* ── 대표자 인사말 ── */
 .ceo { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: center; }
-.ceo__photo { aspect-ratio: 3/4; border-radius: var(--radius-card); background: #E2E8F0 url('https://picsum.photos/seed/ceo-kr/680/900') center/cover; }
+.ceo__photo { aspect-ratio: 3/4; border-radius: var(--radius-card); background: #E2E8F0 url('../wp-content/themes/seniorstay/assets/images/demo/founder.jpg') center/cover; }
 .ceo blockquote { font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; margin: 0 0 20px; }
 .ceo p { color: var(--c-text-2); }
 .ceo__sign { margin-top: 20px; font-weight: 700; color: var(--c-primary); }
@@ -103,14 +103,16 @@
 	}
 	body { padding-bottom: var(--sticky-bar-h); }
 }
+.gnb__logo img { width: 212px; height: 48px; }
 </style>
+<link rel="icon" type="image/svg+xml" href="../wp-content/themes/seniorstay/assets/images/brand/favicon.svg">
 </head>
 <body>
 
 <!-- [GNB] -->
 <header class="gnb">
 	<div class="container gnb__in">
-		<a href="#" class="gnb__logo">시니어스테이</a>
+		<a href="#" class="gnb__logo"><img src="../wp-content/themes/seniorstay/assets/images/brand/logo.svg" alt="시니어스테이" width="212" height="48"></a>
 		<nav class="gnb__menu" aria-label="주 메뉴">
 			<a href="#" aria-current="page">홈</a>
 			<a href="#">브랜드 소개</a>
@@ -178,7 +180,7 @@
 		</div>
 		<div class="products">
 			<a href="#" class="card product">
-				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/lisbon1/800/600')"></div>
+				<div class="product__thumb" style="background-image:url('../wp-content/themes/seniorstay/assets/images/demo/lisbon.jpg')"></div>
 				<div class="product__body">
 					<div class="product__meta"><span class="badge badge--country">포르투갈</span><span class="badge badge--walk">산책형</span></div>
 					<div class="product__title">리스본 슬로우 라이프 30일</div>
@@ -190,7 +192,7 @@
 				</div>
 			</a>
 			<a href="#" class="card product">
-				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/porto1/800/600')"></div>
+				<div class="product__thumb" style="background-image:url('../wp-content/themes/seniorstay/assets/images/demo/porto.jpg')"></div>
 				<div class="product__body">
 					<div class="product__meta"><span class="badge badge--country">포르투갈</span><span class="badge badge--walk">산책형</span></div>
 					<div class="product__title">포르투 와인 &amp; 아트 2주</div>
@@ -202,7 +204,7 @@
 				</div>
 			</a>
 			<a href="#" class="card product">
-				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/algarve/800/600')"></div>
+				<div class="product__thumb" style="background-image:url('../wp-content/themes/seniorstay/assets/images/demo/algarve.jpg')"></div>
 				<div class="product__body">
 					<div class="product__meta"><span class="badge badge--country">포르투갈</span><span class="badge badge--trek">탐방형</span></div>
 					<div class="product__title">알가르베 바닷가 힐링 3주</div>
@@ -214,7 +216,7 @@
 				</div>
 			</a>
 			<a href="#" class="card product">
-				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/sevilla/800/600')"></div>
+				<div class="product__thumb" style="background-image:url('../wp-content/themes/seniorstay/assets/images/demo/seville.jpg')"></div>
 				<div class="product__body">
 					<div class="product__meta"><span class="badge badge--country">스페인</span><span class="badge badge--walk">산책형</span></div>
 					<div class="product__title">세비야 플라멩코 &amp; 미식 2주</div>
@@ -226,7 +228,7 @@
 				</div>
 			</a>
 			<a href="#" class="card product">
-				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/barca/800/600')"></div>
+				<div class="product__thumb" style="background-image:url('../wp-content/themes/seniorstay/assets/images/demo/barcelona.jpg')"></div>
 				<div class="product__body">
 					<div class="product__meta"><span class="badge badge--country">스페인</span><span class="badge badge--trek">탐방형</span></div>
 					<div class="product__title">바르셀로나 가우디 예술 3주</div>
@@ -238,7 +240,7 @@
 				</div>
 			</a>
 			<a href="#" class="card product">
-				<div class="product__thumb" style="background-image:url('https://picsum.photos/seed/mallorca/800/600')"></div>
+				<div class="product__thumb" style="background-image:url('../wp-content/themes/seniorstay/assets/images/demo/mallorca.jpg')"></div>
 				<div class="product__body">
 					<div class="product__meta"><span class="badge badge--country">스페인</span><span class="badge badge--walk">산책형</span></div>
 					<div class="product__title">마요르카 지중해 한 달 살기</div>
@@ -326,5 +328,6 @@
 <!-- [모바일 Sticky 카카오 바] -->
 <a href="#" class="sticky-bar">💬 카카오톡으로 편하게 문의하기</a>
 
+<p style="padding:20px;text-align:center;font-size:16px">시안의 사진은 AI 생성 예시입니다. 인물과 숙소는 가상 이미지입니다.</p>
 </body>
 </html>
