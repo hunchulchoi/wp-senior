@@ -7,11 +7,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENIORSTAY_VERSION', '0.1.6' );
+define( 'SENIORSTAY_VERSION', '0.1.7' );
 define( 'SENIORSTAY_DIR', get_template_directory() );
 define( 'SENIORSTAY_URI', get_template_directory_uri() );
 
 require_once SENIORSTAY_DIR . '/includes/product-presentation.php';
+require_once SENIORSTAY_DIR . '/includes/demo-faq.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -87,6 +88,10 @@ if ( ! function_exists( 'ss_activity_label' ) ) {
 
 if ( ! function_exists( 'ss_page_faq_items' ) ) {
 	function ss_page_faq_items( $post_id ) {
+		if ( metadata_exists( 'post', $post_id, '_ss_page_faq' ) ) {
+			$value = get_post_meta( $post_id, '_ss_page_faq', true );
+			return is_array( $value ) ? $value : array();
+		}
 		return ss_list( 'faq', $post_id );
 	}
 }

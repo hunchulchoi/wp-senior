@@ -21,6 +21,7 @@ foreach ( $items as $f ) {
 		<span class="eyebrow eyebrow--center">Help Center</span>
 		<h1>자주 묻는 질문</h1>
 		<p>비자부터 건강까지, 궁금하신 점을 미리 정리했습니다.</p>
+		<p class="demo-content-note">질문과 답변은 시연용 예시입니다. 실제 일정·지원·비용·환불 조건은 운영 전 확인이 필요합니다.</p>
 	</div>
 </section>
 
@@ -34,7 +35,7 @@ foreach ( $items as $f ) {
 		</nav>
 		<?php endif; ?>
 
-		<?php $i = 0; foreach ( $cats as $cat => $faqs ) : $i++; ?>
+		<?php $i = 0; foreach ( $cats as $cat => $faqs ) : ?>
 			<div class="faq-cat reveal" id="cat-<?php echo (int) $i; ?>">
 				<h2><?php echo esc_html( $cat ); ?></h2>
 				<?php foreach ( $faqs as $f ) : ?>
@@ -44,6 +45,7 @@ foreach ( $items as $f ) {
 					</details>
 				<?php endforeach; ?>
 			</div>
+			<?php $i++; ?>
 		<?php endforeach; ?>
 
 		<?php if ( ! $items ) : ?>

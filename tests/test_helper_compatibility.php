@@ -8,7 +8,12 @@ function get_option( $key, $default = false ) {
     return array( 'ss_phone' => '02-1234', 'ss_kakao_url' => 'https://open.kakao.com/test' )[ $key ] ?? $default;
 }
 function get_the_ID() { return 42; }
+function metadata_exists( $type, $id, $key ) {
+    return '_ss_page_faq' === $key && in_array( $id, array( 43, 44 ), true );
+}
 function get_post_meta( $id, $key, $single ) {
+    if ( '_ss_page_faq' === $key ) return 43 === $id ? array( array( 'q' => 'Canonical', 'a' => 'Answer' ) ) : array();
+    if ( '_ss_faq' === $key && in_array( $id, array( 43, 44, 45 ), true ) ) return array( array( 'q' => 'Legacy', 'a' => 'Answer' ) );
     if ( '_ss_housing' === $key ) return array( array( 'title' => 'Kitchen' ) );
     if ( '_ss_city' === $key ) return 'City-' . $id;
     return '';
@@ -45,5 +50,8 @@ if ( 'existing' === $case ) {
     expect_equal( ss_activity_label( 'trek' ), '탐방형', 'Trekking label' );
     expect_equal( ss_activity_label( 'unknown' ), 'unknown', 'Unknown label retained' );
     expect_equal( ss_page_faq_items( 42 ), array(), 'FAQ fallback returns empty list' );
+    expect_equal( ss_page_faq_items( 43 ), array( array( 'q' => 'Canonical', 'a' => 'Answer' ) ), 'Canonical FAQ takes precedence' );
+    expect_equal( ss_page_faq_items( 44 ), array(), 'Cleared canonical FAQ stays empty' );
+    expect_equal( ss_page_faq_items( 45 ), array( array( 'q' => 'Legacy', 'a' => 'Answer' ) ), 'Legacy FAQ works before migration' );
 }
 echo 'PASS ' . $case . "\n";

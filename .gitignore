@@ -2,6 +2,7 @@ wp-content/plugins/*
 !wp-content/plugins/.gitkeep
 wp-content/mu-plugins/*
 !wp-content/mu-plugins/.gitkeep
+!wp-content/mu-plugins/seniorstay-search.php
 *.log
 .DS_Store
 .env
