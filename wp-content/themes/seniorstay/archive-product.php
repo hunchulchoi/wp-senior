@@ -7,16 +7,17 @@ get_header();
 wp_enqueue_style( 'seniorstay-home', SENIORSTAY_URI . '/assets/css/home.css', array( 'seniorstay-front' ), SENIORSTAY_VERSION );
 wp_enqueue_style( 'seniorstay-pages', SENIORSTAY_URI . '/assets/css/pages.css', array( 'seniorstay-front' ), SENIORSTAY_VERSION );
 
-$countries = get_terms( array( 'taxonomy' => 'country', 'hide_empty' => true ) );
+$products = new WP_Query( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+$countries = ss_product_country_options( $products->posts );
 ?>
 <main id="main">
 
-<section class="section archive-head" style="padding-top:clamp(140px,18vh,180px)">
+<section class="section archive-head">
 	<div class="container">
 		<div class="section-head section-head--center reveal in">
 			<span class="eyebrow eyebrow--center">All Programs</span>
 			<h1 style="font-size:var(--fs-h2);margin-top:14px">전체 프로그램 둘러보기</h1>
-			<p>엄선한 <?php echo count( $countries ); ?>개국 <?php echo (int) $GLOBALS['wp_query']->found_posts; ?>개 프로그램</p>
+			<p>엄선한 <?php echo count( $countries ); ?>개국 <?php echo (int) $products->found_posts; ?>개 프로그램</p>
 		</div>
 
 		<?php if ( $countries ) : ?>
@@ -31,14 +32,15 @@ $countries = get_terms( array( 'taxonomy' => 'country', 'hide_empty' => true ) )
 		<div class="products">
 			<?php
 			$i = 0;
-			if ( have_posts() ) :
-				while ( have_posts() ) :
-					the_post();
+			if ( $products->have_posts() ) :
+				while ( $products->have_posts() ) :
+					$products->the_post();
 					get_template_part( 'template-parts/product-card', null, array( 'i' => $i++ ) );
 				endwhile;
 			else :
 				echo '<p style="text-align:center;color:var(--c-text-2)">등록된 프로그램이 없습니다.</p>';
 			endif;
+			wp_reset_postdata();
 			?>
 		</div>
 	</div>

@@ -43,7 +43,7 @@
 	--radius-inner: 14px;
 	--radius-btn: 999px;
 	--radius-badge: 999px;
-	--section-gap: clamp(5rem, 10vw, 8.5rem);
+	--section-gap: clamp(3rem, 5vw, 4.5rem);
 	--container: 76rem;
 
 	/* Tinted shadows (웜 브라운 틴트) */

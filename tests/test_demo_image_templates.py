@@ -25,14 +25,19 @@ class DemoImageTemplateTest(unittest.TestCase):
         css = (THEME / 'assets/css/front.css').read_text()
         rule = css.split('.demo-image-caption {')[1].split('}')[0]
         self.assertNotIn('position: absolute', rule)
-        self.assertIn("'0.1.3'", (THEME / 'functions.php').read_text())
+        self.assertRegex((THEME / 'functions.php').read_text(), r"define\( 'SENIORSTAY_VERSION', '\d+\.\d+\.\d+' \)")
 
     def test_imported_demo_attachments_keep_visible_labels(self):
         for filename in ('front-page.php', 'page-about.php', 'single-product.php', 'template-parts/product-card.php'):
             with self.subTest(filename=filename):
                 source = (THEME / filename).read_text()
-                self.assertIn("'_ss_demo_image'", source)
-                self.assertIn('get_post_thumbnail_id(', source)
+                if filename in ('single-product.php', 'template-parts/product-card.php'):
+                    self.assertIn('ss_product_image( get_the_ID()', source)
+                    helper = (THEME / 'includes/product-presentation.php').read_text()
+                    self.assertIn("'_ss_demo_image'", helper)
+                else:
+                    self.assertIn("'_ss_demo_image'", source)
+                    self.assertIn('get_post_thumbnail_id(', source)
                 self.assertIn('AI 생성', source)
         card = (THEME / 'template-parts/product-card.php').read_text()
         self.assertIn('if ( $photo_is_demo )', card)

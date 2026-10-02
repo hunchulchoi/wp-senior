@@ -7,9 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENIORSTAY_VERSION', '0.1.3' );
+define( 'SENIORSTAY_VERSION', '0.1.4' );
 define( 'SENIORSTAY_DIR', get_template_directory() );
 define( 'SENIORSTAY_URI', get_template_directory_uri() );
+
+require_once SENIORSTAY_DIR . '/includes/product-presentation.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );

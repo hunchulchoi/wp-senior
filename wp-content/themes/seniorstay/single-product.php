@@ -10,14 +10,15 @@ wp_enqueue_style( 'seniorstay-detail', SENIORSTAY_URI . '/assets/css/detail.css'
 while ( have_posts() ) :
 	the_post();
 
-	$countries = wp_get_post_terms( get_the_ID(), 'country', array( 'fields' => 'names' ) );
+	$countries = array_map( function ( $country ) { return $country->name; }, ss_product_countries( get_the_ID() ) );
 	$weeks     = ss_list( 'weeks' );
 	$housing   = ss_list( 'housing' );
 	$included  = ss_list( 'included' );
 	$excluded  = ss_list( 'excluded' );
 	$faqs      = ss_list( 'faq' );
-	$hero_img  = get_the_post_thumbnail_url( get_the_ID(), 'full' );
-	$hero_is_demo = get_post_meta( get_post_thumbnail_id(), '_ss_demo_image', true );
+	$product_photo = ss_product_image( get_the_ID(), 'full' );
+	$hero_img = $product_photo['url'];
+	$hero_is_demo = $product_photo['is_demo'];
 	$housing_image_id = absint( ss_meta( 'housing_image' ) );
 	$housing_image = $housing_image_id ? wp_get_attachment_image( $housing_image_id, 'large', false, array( 'alt' => '프로그램 숙소 사진', 'loading' => 'lazy', 'decoding' => 'async' ) ) : '';
 	?>

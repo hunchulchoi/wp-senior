@@ -14,6 +14,11 @@
 
 <a class="skip-link" href="#main"><?php esc_html_e( '본문 바로가기', 'seniorstay' ); ?></a>
 
+<aside class="demo-notice" aria-label="시연용 데모 안내">
+	<strong>시연용 데모 페이지</strong>
+	<span>상품·사진·가격은 예시입니다.</span>
+</aside>
+
 <header class="gnb">
 	<div class="gnb__in">
 		<div class="gnb__logo">

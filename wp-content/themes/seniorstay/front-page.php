@@ -13,8 +13,8 @@ $hero_img = $hero_img ?: SENIORSTAY_URI . '/assets/images/demo/hero.jpg';
 $founder_img = get_theme_mod( 'ss_founder_image', '' );
 $founder_is_demo = ! $founder_img;
 $founder_img = $founder_img ?: SENIORSTAY_URI . '/assets/images/demo/founder.jpg';
-$countries = get_terms( array( 'taxonomy' => 'country', 'hide_empty' => true ) );
 $products  = new WP_Query( array( 'post_type' => 'product', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+$countries = ss_product_country_options( $products->posts );
 $first     = $products->posts[0] ?? null;
 ?>
 <main id="main">
@@ -68,6 +68,7 @@ $first     = $products->posts[0] ?? null;
 		</div>
 		<div class="care__grid">
 			<div class="card care__card care__card--wide reveal" style="--i:0">
+				<img class="care__photo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/hero.jpg' ); ?>" alt="유럽 카페에서의 동년배 교류 예시" width="640" height="480" loading="lazy" decoding="async">
 				<span class="care__icon"><?php echo ss_icon( 'heart' ); ?></span>
 				<div>
 					<span class="care__tag">24H Care</span>
@@ -76,6 +77,7 @@ $first     = $products->posts[0] ?? null;
 				</div>
 			</div>
 			<div class="card care__card reveal" style="--i:1">
+				<img class="care__photo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/apartment.jpg' ); ?>" alt="편안한 아파트 공간 예시" width="640" height="480" loading="lazy" decoding="async">
 				<span class="care__icon"><?php echo ss_icon( 'home' ); ?></span>
 				<div>
 					<span class="care__tag">Verified Stay</span>
@@ -84,6 +86,7 @@ $first     = $products->posts[0] ?? null;
 				</div>
 			</div>
 			<div class="card care__card reveal" style="--i:2">
+				<img class="care__photo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/seville.jpg' ); ?>" alt="여유로운 유럽 골목 산책 예시" width="640" height="480" loading="lazy" decoding="async">
 				<span class="care__icon"><?php echo ss_icon( 'walk' ); ?></span>
 				<div>
 					<span class="care__tag">Slow Pace</span>
@@ -92,6 +95,7 @@ $first     = $products->posts[0] ?? null;
 				</div>
 			</div>
 			<div class="card care__card reveal" style="--i:3">
+				<img class="care__photo" src="<?php echo esc_url( SENIORSTAY_URI . '/assets/images/demo/porto.jpg' ); ?>" alt="현지 카페에서 함께하는 일상 예시" width="640" height="480" loading="lazy" decoding="async">
 				<span class="care__icon"><?php echo ss_icon( 'users' ); ?></span>
 				<div>
 					<span class="care__tag">Community</span>
@@ -100,6 +104,7 @@ $first     = $products->posts[0] ?? null;
 				</div>
 			</div>
 		</div>
+		<p class="care__caption">AI 생성 이미지 · 케어와 현지 생활 예시</p>
 	</div>
 </section>
 

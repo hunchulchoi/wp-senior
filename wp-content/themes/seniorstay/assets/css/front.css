@@ -10,13 +10,27 @@
 }
 .skip-link:focus { top: 0; color: #fff; }
 
+/* 시연 안내는 공통 헤더 위에 작은 띠로 유지한다. */
+:root { --demo-notice-h: 40px; }
+body { padding-top: var(--demo-notice-h); }
+main [id] { scroll-margin-top: calc(var(--demo-notice-h) + 112px); }
+.demo-notice { position: fixed; inset: 0 0 auto; z-index: 95; min-height: var(--demo-notice-h); display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 16px; background: var(--c-primary-deep); color: #fff; font-size: 1rem; line-height: 24px; }
+.demo-notice strong { font-weight: 700; }
+.admin-bar .demo-notice { top: 32px; }
+@media (max-width: 600px) {
+	:root { --demo-notice-h: 64px; }
+	.demo-notice { flex-direction: column; gap: 0; }
+	.admin-bar .demo-notice { top: 46px; }
+}
+
 /* ── GNB: 플로팅 글래스 필 ── */
 .gnb {
-	position: fixed; top: 16px; left: 0; right: 0; z-index: 90;
+	position: fixed; top: calc(var(--demo-notice-h) + 16px); left: 0; right: 0; z-index: 90;
 	display: flex; justify-content: center; pointer-events: none;
 	padding-inline: 16px;
 }
-.admin-bar .gnb { top: 48px; }
+.admin-bar .gnb { top: calc(var(--demo-notice-h) + 48px); }
+@media (max-width: 600px) { .admin-bar .gnb { top: calc(var(--demo-notice-h) + 62px); } }
 .gnb__in {
 	pointer-events: auto;
 	display: flex; align-items: center; gap: 18px;
@@ -85,8 +99,8 @@
 .drawer__tel { margin-top: 16px; text-align: center; color: var(--c-text-2); font-size: var(--fs-small); }
 
 /* ── 푸터: 미니멀 에디토리얼 ── */
-.footer { background: var(--c-primary-deep); color: #B9C8BF; padding: 72px 0 110px; font-size: var(--fs-small); }
-.footer__brand { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 44px; }
+.footer { background: var(--c-primary-deep); color: #B9C8BF; padding: 48px 0 72px; font-size: var(--fs-small); }
+.footer__brand { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 28px; }
 .footer strong { color: #fff; display: block; margin-bottom: 12px; font-size: var(--fs-body); }
 .footer a { color: #B9C8BF; text-decoration: none; transition: color .3s; }
 .footer a:hover { color: #fff; }
