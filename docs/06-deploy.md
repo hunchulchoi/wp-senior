@@ -53,23 +53,25 @@ git tag vX.Y.Z && git push origin vX.Y.Z
   → Portainer stack: git pull + build + redeploy
 ```
 
-### 최초 1회 설정 (수동)
+### 설정 현황 (2026-10-02 완료)
 
-1. **Portainer 스택 생성**
-   - Portainer > Stacks > Add stack > Git repository
-   - Repository URL: `ssh://git@forgejo.dgst.me:2222/choihunchul/wp-senior.git`
-     (또는 https URL + 자격증명)
-   - Compose path: `compose.yaml`
-   - Environment variables: 위 표의 `WORDPRESS_DB_PASSWORD` 등 등록
-   - **GitOps updates 활성화** — webhook 방식 선택 → 생성되는
-     `.../api/stacks/webhooks/<uuid>` URL 복사
-   - AutoUpdate 설정에서 **ForceUpdate + ForcePullImage = true**
-     (이 옵션이 없으면 동일 커밋에 태그만 붙인 push는 재배포를 스킵한다)
+- Portainer 스택 id `22` — Git repo 추적 `refs/heads/main`, `compose.yaml`,
+  AutoUpdate=Webhook + ForceUpdate + ForcePullImage
+- Forgejo webhook id `19` — push / `refs/tags/*` → Portainer stack webhook
+- `v0.1.0` 태그 push로 end-to-end 검증 완료 (리빌드 + 재배포 + healthy)
 
-2. **Forgejo repo webhook 등록**
-   - forgejo.dgst.me > choihunchul/wp-senior > Settings > Webhooks > Add (Gitea)
-   - Target URL: 위에서 복사한 Portainer webhook URL
-   - HTTP Method: POST, Trigger On: Push Events, Branch filter: `refs/tags/*`
+### 남은 수동 작업
+
+- **DNS**: `wp-senior.devfor.link` 레코드 미등록 — devfor.link는 서브도메인
+  개별 등록 방식(Cloudflare). 레코드 추가 후 Let's Encrypt 발급·외부 접속 가능.
+  (호스트 내부 라우팅은 이미 동작 — `curl -k --resolve` 로 확인)
+
+### 함정 (이번에 실제로 겪은 것 — 다른 프로젝트도 동일)
+
+- compose에 `image:` 선언 → Portainer의 `compose pull`이 레지스트리 조회 →
+  "pull access denied"로 배포 실패. `build:`만 두고 `image:`는 제거할 것.
+- 호스트 docker 브리지 IPv4 풀 고갈 → `<stack>_default` 네트워크 생성 실패.
+  외부 네트워크만 쓰는 서비스는 `default` 네트워크를 아예 제거할 것.
 
 ### 릴리스 절차
 
