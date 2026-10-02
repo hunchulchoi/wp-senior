@@ -66,6 +66,7 @@ while ( have_posts() ) :
 			<div class="reveal" style="margin-bottom:44px">
 				<span class="eyebrow">Overview</span>
 				<h2 style="margin-top:14px">단순 관광이 아닌,<br>'살아보는' 여행입니다</h2>
+				<p class="demo-content-note">케어·숙소·일정 안내는 시연용 예시입니다. 실제 지원 시간·범위와 숙소 조건은 운영 전 확인이 필요합니다.</p>
 				<?php if ( get_the_content() ) : ?>
 					<p style="max-width:44em;color:var(--c-text-2);font-size:var(--fs-body-lg)"><?php echo esc_html( get_the_content() ); ?></p>
 				<?php endif; ?>

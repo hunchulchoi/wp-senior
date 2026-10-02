@@ -152,6 +152,8 @@ main [id] { scroll-margin-top: calc(var(--demo-notice-h) + 112px); }
 /* 생성한 시안 사진의 출처는 사진 가까이 읽기 쉬운 글자로 표시한다. */
 .demo-photo-group { min-width: 0; }
 .demo-image-caption { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: #E8F0EC; color: #1B4332; font-size: 1rem; line-height: 1.5; }
+.demo-content-note { margin: 12px 0 0; max-width: 40em; font-size: 1rem; line-height: 1.7; color: var(--c-text-2); }
+.section-head p.demo-content-note { margin-top: 12px; font-size: 1rem; }
 .hero__media .demo-image-caption { margin-top: 24px; }
 
 .product__body .demo-image-caption { margin: 0 0 16px; padding: 8px 12px; }

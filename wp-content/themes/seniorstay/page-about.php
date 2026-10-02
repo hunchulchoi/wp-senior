@@ -50,6 +50,7 @@ $about_is_demo = ! has_post_thumbnail() || get_post_meta( get_post_thumbnail_id(
 		<div class="reveal" style="text-align:center;margin-bottom:48px">
 			<span class="eyebrow eyebrow--center">Care System</span>
 			<h2 style="margin-top:14px">4대 안심 케어 시스템</h2>
+			<p class="demo-content-note">케어·숙소·일정 안내는 시연용 예시입니다. 실제 지원 시간·범위와 숙소 조건은 운영 전 확인이 필요합니다.</p>
 		</div>
 		<div class="care4__grid">
 			<div class="card care4__item reveal"><h3><span class="ico"><?php echo ss_icon( 'heart' ); ?></span>한국인 전담 매니저</h3><p>출국부터 귀국까지, 현지에 상주하는 한국인 매니저가 오리엔테이션·긴급상황·병원 동행까지 24시간 케어합니다. 언어 걱정은 내려놓으셔도 됩니다.</p></div>

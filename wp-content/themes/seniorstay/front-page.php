@@ -30,12 +30,13 @@ $first     = $products->posts[0] ?? null;
 				<a href="#programs" class="btn btn--kakao">추천 프로그램 둘러보기<span class="btn__icon"><?php echo ss_icon( 'arrow' ); ?></span></a>
 				<a href="<?php echo esc_url( ss_kakao_url() ); ?>" class="btn btn--ghost" data-kakao>카카오톡 상담</a>
 			</div>
-			<div class="hero__meta">
+			<div class="hero__meta" aria-describedby="demo-metrics-note">
 				<div><b>247</b><span>누적 참가자</span></div>
 				<div><b>12</b><span>검증 도시</span></div>
 				<div><b>4.9</b><span>참가 만족도</span></div>
 				<div><b>87%</b><span>재신청·추천율</span></div>
 			</div>
+			<p class="demo-content-note" id="demo-metrics-note">참가자 수·도시 수·만족도·추천율은 시연용 임의 데이터이며, 실제 운영 실적이 아닙니다.</p>
 		</div>
 		<div class="hero__media reveal in">
 		<div class="hero__visual">
@@ -65,6 +66,7 @@ $first     = $products->posts[0] ?? null;
 		<div class="section-head section-head--center reveal">
 			<span class="eyebrow eyebrow--center">Our Promise</span>
 			<h2>처음이라 걱정되시죠?<br>네 가지는 저희가 확실히 챙깁니다</h2>
+			<p class="demo-content-note">케어·숙소·일정 안내는 시연용 예시입니다. 실제 지원 시간·범위와 숙소 조건은 운영 전 확인이 필요합니다.</p>
 		</div>
 		<div class="care__grid">
 			<div class="card care__card care__card--wide reveal" style="--i:0">
