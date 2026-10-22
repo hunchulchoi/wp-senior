@@ -14,7 +14,7 @@ Portainer > Stacks 에서 Git 리포 + 아래 Environment variables로 배포.
 | 파일 | 용도 |
 |---|---|
 | `compose.yaml` | Portainer 스택 정의 (build + traefik/sablier 라벨) |
-| `Dockerfile` | `wordpress:6.8.2-php8.3-apache` + 테마/mu-plugins 베이크 |
+| `Dockerfile` | `wordpress:6.8.2-php8.4-apache` + 테마/mu-plugins 베이크 |
 | `docker/wordpress/entrypoint.sh` | 컨테이너 시작 시 `/opt/wp-senior` → `wp-content` 동기화 + wp-config env fingerprint |
 | `docker/apache/hardening.conf` | uploads 디렉터리 PHP 실행 차단 |
 | `.dockerignore` | `.env` 등 빌드 컨텍스트에서 시크릿 제외 |
@@ -110,7 +110,7 @@ docker run --rm --network mariadb_default --user 33:33 \
   -e WORDPRESS_DB_HOST=mariadb:3306 -e WORDPRESS_DB_NAME=wp_senior \
   -e WORDPRESS_DB_USER=wp_senior -e WORDPRESS_DB_PASSWORD=<pw> \
   -e WORDPRESS_TABLE_PREFIX=ss_ \
-  wordpress:cli-php8.3 bash -c "
+  wordpress:cli-php8.4 bash -c "
     wp core install --url=https://wp-senior.devfor.link --title='SeniorStay 시니어 여행' \
       --admin_user=ss_manager --admin_password=<pw> --admin_email=<email> --skip-email
     wp theme activate seniorstay
@@ -136,7 +136,7 @@ docker exec wp-senior-wordpress-1 chown -R www-data:www-data /var/www/html/wp-co
 docker exec -i <stack>_wpcli_1 wp plugin list        # wpcli 컨테이너가 살아있을 때
 docker run --rm --network mariadb_default \
   -v wp-senior_wp_core:/var/www/html --user 33:33 \
-  wordpress:cli-php8.3 wp --info
+  wordpress:cli-php8.4 wp --info
 
 # DB 덤프 (공용 mariadb)
 docker exec mariadb mariadb-dump -u wp_senior -p"<pw>" wp_senior > backup.sql

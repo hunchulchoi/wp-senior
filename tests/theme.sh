@@ -13,7 +13,7 @@ bad()  { echo "FAIL  $1"; fail=$((fail+1)); }
 if command -v php >/dev/null 2>&1; then
 	PHPLINT=(php -l)
 else
-	PHPLINT=(docker run --rm -v "$ROOT:/app" -w /app wordpress:cli-php8.3 php -l)
+	PHPLINT=(docker run --rm -v "$ROOT:/app" -w /app wordpress:cli-php8.4 php -l)
 fi
 
 echo "== PHP 문법 (php -l)"

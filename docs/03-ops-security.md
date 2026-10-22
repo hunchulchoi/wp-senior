@@ -7,7 +7,7 @@ docker compose up -d        # WP 6.x + MariaDB 11 + WP-CLI
 open http://localhost:8088  # 사이트 / 관리자: /wp-admin (admin / admin1234)
 ```
 
-- `docker-compose.yml`: wordpress:6-php8.3-apache, mariadb:11, wordpress:cli-php8.3
+- `docker-compose.yml`: wordpress:6-php8.4-apache, mariadb:11, wordpress:cli-php8.4
 - `WORDPRESS_DEBUG=1`, `DISALLOW_FILE_EDIT`, `WP_ENVIRONMENT_TYPE=local`
 - 테마 `wp-content/themes/seniorstay` 바인드 마운트, 업로드는 네임드 볼륨
 - PHP limits: `docker/php/uploads.ini` (upload 32M / memory 256M)

@@ -1,6 +1,6 @@
 # wp-senior 배포 이미지 — Portainer가 git 리포에서 빌드한다.
 # 로컬 개발은 docker-compose.yml(바인드 마운트)을 사용; 이 파일은 프로덕션 전용.
-FROM wordpress:6.8.2-php8.3-apache AS search-base
+FROM wordpress:6.8.2-php8.4-apache AS search-base
 
 # Official engine is version-pinned and verified for both local and production.
 RUN curl -fsSL https://downloads.wordpress.org/plugin/relevanssi.4.28.4.zip -o /tmp/relevanssi.zip \

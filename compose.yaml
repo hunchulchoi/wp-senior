@@ -97,7 +97,7 @@ services:
   # 운영용 WP-CLI (시드/플러그인 점검). 1회성 명령 후 종료 — restart no.
   # 사용: Portainer console 또는 `docker compose -f compose.yaml run --rm wpcli ...`
   wpcli:
-    image: wordpress:cli-php8.3
+    image: wordpress:cli-php8.4
     user: "33:33"
     restart: "no"
     init: true
