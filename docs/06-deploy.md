@@ -14,7 +14,7 @@ Portainer > Stacks 에서 Git 리포 + 아래 Environment variables로 배포.
 | 파일 | 용도 |
 |---|---|
 | `compose.yaml` | Portainer 스택 정의 (build + traefik/sablier 라벨) |
-| `Dockerfile` | `wordpress:6.8.2-php8.4-apache` + 테마/mu-plugins 베이크 |
+| `Dockerfile` | `wordpress:7.1-php8.4-apache` + 테마/mu-plugins 베이크 |
 | `docker/wordpress/entrypoint.sh` | 컨테이너 시작 시 `/opt/wp-senior` → `wp-content` 동기화 + wp-config env fingerprint |
 | `docker/apache/hardening.conf` | uploads 디렉터리 PHP 실행 차단 |
 | `.dockerignore` | `.env` 등 빌드 컨텍스트에서 시크릿 제외 |
